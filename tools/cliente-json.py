@@ -33,8 +33,11 @@ def asset(k):
     if not os.path.exists(jar): raise SystemExit(f"Falta {jar}: corre actualizador/java/build.sh primero")
     return {'version': v, 'url': f"https://github.com/Jose-5011/neocreate-pack/releases/download/actualizador-v{v}/{vers[k]['archivo']}",
             'sha256': hashlib.sha256(open(jar, 'rb').read()).hexdigest()}
+# Arranque desde mods/: para launchers donde no se pueden poner argumentos de Java (CurseForge)
+arr = asset('arranque')
+files.append({'path': 'mods/' + vers['arranque']['archivo'], 'url': arr['url'], 'algo': 'sha256', 'hash': arr['sha256']})
 out = {'version': pack['version'], 'minecraft': pack['versions']['minecraft'], 'neoforge': pack['versions']['neoforge'],
        'servidor': {'nombre': 'NeoCreate', 'ip': 'prime.zkingserver.vip'},  # el núcleo lo pone en servers.dat si falta
-       'nucleo': asset('nucleo'), 'lanzadera': asset('lanzadera'), 'files': files}
+       'nucleo': asset('nucleo'), 'lanzadera': asset('lanzadera'), 'arranque': arr, 'files': files}
 json.dump(out, open('cliente.json', 'w'), indent=1, ensure_ascii=False)
 print(f"cliente.json: {pack['version']}, {len(files)} archivos")

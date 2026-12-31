@@ -2,7 +2,7 @@
 
 Ejecutable sin dependencias (Go, sin cgo) que deja listo el perfil del pack: instala NeoForge, crea el perfil y coloca la lanzadera (`-javaagent`), que baja los mods en el primer "Jugar". Lee `cliente.json` de GitHub.
 
-Launchers: oficial (perfil completo), Prism (instancia), CurseForge (parcha una instancia "NeoCreate" o genera el zip para importar) y "otra carpeta" (muestra el argumento de Java a pegar).
+Launchers: oficial (perfil completo), Prism (instancia), CurseForge (pone el actualizador en mods/ de la instancia "NeoCreate" o genera el zip para importar) y "otra carpeta" (muestra el argumento de Java a pegar).
 
 ## Uso
 - **Windows**: doble clic a `NeoCreate-Instalador.exe`. Abre una ventana (WebView2, el motor de Edge que ya trae Windows 10/11) con los pasos Bienvenida → Launcher → Opciones (memoria) → Instalación → Listo. Si el equipo no tiene WebView2, avisa con un cuadro de diálogo y ofrece seguir en modo texto o abrir la página de descarga de Microsoft.
@@ -35,7 +35,7 @@ La cabecera (`arte/cabecera.svg`) no lleva el logo: lo pone `gui.html` encima.
 - **Dirección del servidor:** vive en `servidorIP` (`servidores.go`) y en `tools/cliente-json.py`. Se agrega al principio de `servers.dat` solo si no está ya; conserva el resto de la lista (respaldo `servers.dat.bak-neocreate`).
 - **Convive con SuperCreate** en el mismo equipo: perfil, carpetas, respaldos, caché, instancias y jar llevan otro nombre. Lo comprueba `TestConvivenciaConSuperCreate`.
 - Crea `.neocreate/perfil-neocreate` en la carpeta de juego de los perfiles que crea (oficial, Prism, zip de CurseForge); el actualizador solo aparta mods ajenos donde existe.
-- CurseForge: `javaArgsOverride` no está verificado en vivo; si la clave no existía, el instalador avisa y dice dónde pegar el argumento.
+- CurseForge pisa `minecraftinstance.json` al abrirse, así que no se toca: el actualizador va en `mods/neocreate-arranque.jar` (servicio temprano de NeoForge). La memoria la pone el jugador; el zip solo la recomienda.
 - En Windows, java y tasklist se lanzan sin ventana (`CREATE_NO_WINDOW`). WebView2 guarda su caché en `%LOCALAPPDATA%\NeoCreate\WebView2`.
 
 ## Compilar

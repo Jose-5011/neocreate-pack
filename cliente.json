@@ -1,5 +1,5 @@
 {
- "version": "1.0.2",
+ "version": "1.0.3",
  "minecraft": "1.21.1",
  "neoforge": "21.1.269",
  "servidor": {
@@ -15,6 +15,11 @@
   "version": "1.0.0",
   "url": "https://github.com/Jose-5011/neocreate-pack/releases/download/actualizador-v1.0.0/neocreate-actualizador.jar",
   "sha256": "ecd057fb87bafaa6c247495f3f41946aa8034122fc19ec678adabb6b263fb47f"
+ },
+ "arranque": {
+  "version": "1.0.0",
+  "url": "https://github.com/Jose-5011/neocreate-pack/releases/download/actualizador-v1.0.0/neocreate-arranque.jar",
+  "sha256": "377d25995d200ed300a4fe03fa59739a68540eda9335e1a60c1cbee9794ff0c0"
  },
  "files": [
   {
@@ -1157,6 +1162,12 @@
    "algo": "sha256",
    "hash": "08842d3db188f4c600a4796008bb8d9fbe0128bcf2441928fda6359626caea1b",
    "preservar": true
+  },
+  {
+   "path": "mods/neocreate-arranque.jar",
+   "url": "https://github.com/Jose-5011/neocreate-pack/releases/download/actualizador-v1.0.0/neocreate-arranque.jar",
+   "algo": "sha256",
+   "hash": "377d25995d200ed300a4fe03fa59739a68540eda9335e1a60c1cbee9794ff0c0"
   }
  ]
 }

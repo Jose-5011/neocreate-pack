@@ -179,38 +179,12 @@ func TestPrism(t *testing.T) {
 	}
 }
 
-func TestParcheCurseForge(t *testing.T) {
-	f := filepath.Join(t.TempDir(), "minecraftinstance.json")
-	os.WriteFile(f, []byte(`{"name":"NeoCreate","javaArgsOverride":null,"otro":{"x":1}}`), 0o644)
-	for i := 0; i < 2; i++ {
-		pres, err := parcharCF(f, "-javaagent:/j.jar", 8, t0)
-		if err != nil || !pres {
-			t.Fatal(pres, err)
-		}
-	}
-	m, _ := leerJSON(f)
-	if m["isMemoryOverride"] != true || fmt.Sprint(m["allocatedMemory"]) != "8192" {
-		t.Error("no subió la memoria", m)
-	}
-	os.WriteFile(f, []byte(`{"javaArgsOverride":null,"isMemoryOverride":true,"allocatedMemory":6000}`), 0o644)
-	parcharCF(f, "-javaagent:/j.jar", 8, t0)
-	if p, _ := leerJSON(f); fmt.Sprint(p["allocatedMemory"]) != "6000" {
-		t.Error("pisó la memoria elegida por el jugador", p)
-	}
-	if m["javaArgsOverride"] != "-javaagent:/j.jar" || m["name"] != "NeoCreate" || m["otro"] == nil {
-		t.Errorf("%v", m)
-	}
-	if mm, _ := filepath.Glob(f + ".bak-neocreate-*"); len(mm) != 1 {
-		t.Error("respaldo", mm)
-	}
-}
-
 func TestZipCurseForge(t *testing.T) {
 	d := t.TempDir()
 	jar := filepath.Join(d, "a.jar")
 	os.WriteFile(jar, []byte("JAR"), 0o644)
 	z := filepath.Join(d, "x.zip")
-	if err := zipCurseForge(z, jar, "1.21.1", "21.1.269", "1.5.1"); err != nil {
+	if err := zipCurseForge(z, jar, "1.21.1", "21.1.269", "1.5.1", 8); err != nil {
 		t.Fatal(err)
 	}
 	r, err := zip.OpenReader(z)
@@ -226,12 +200,15 @@ func TestZipCurseForge(t *testing.T) {
 			var m map[string]any
 			json.NewDecoder(rc).Decode(&m)
 			ml := m["minecraft"].(map[string]any)["modLoaders"].([]any)[0].(map[string]any)
+			if fmt.Sprint(m["minecraft"].(map[string]any)["recommendedRam"]) != "8192" {
+				t.Error("falta la memoria recomendada")
+			}
 			if ml["id"] != "neoforge-21.1.269" || ml["primary"] != true || m["overrides"] != "overrides" {
 				t.Errorf("manifest mal: %v", m)
 			}
 		}
 	}
-	if !nombres["manifest.json"] || !nombres["overrides/"+jarNombre] || !nombres["overrides/.neocreate/perfil-neocreate"] {
+	if !nombres["manifest.json"] || !nombres["overrides/mods/"+arranqueNombre] || !nombres["overrides/.neocreate/perfil-neocreate"] {
 		t.Error(nombres)
 	}
 }
@@ -360,17 +337,6 @@ func TestPonerIniRobusto(t *testing.T) {
 	}
 	if o := ponerIni("lastLaunchTime=5\n[Otra]\nJvmArgs=ajeno\n", kv); !strings.Contains(o, "JvmArgs=ajeno") || !strings.Contains(o, "lastLaunchTime=5") {
 		t.Error("tocó otra sección o perdió claves:\n" + o)
-	}
-}
-
-func TestParcheCFClaveAusente(t *testing.T) {
-	f := filepath.Join(t.TempDir(), "minecraftinstance.json")
-	os.WriteFile(f, []byte(`{"name":"NeoCreate"}`), 0o644)
-	if pres, err := parcharCF(f, "-javaagent:/j.jar", 8, t0); err != nil || pres {
-		t.Error(pres, err)
-	}
-	if m, _ := leerJSON(f); m["javaArgsOverride"] != "-javaagent:/j.jar" {
-		t.Error(m)
 	}
 }
 
@@ -729,11 +695,15 @@ func TestConvivenciaConSuperCreate(t *testing.T) {
 	if err := instalar(c, "curseforge"); err != nil {
 		t.Fatal(err)
 	}
-	if m, _ := leerJSON(cf); !strings.Contains(m["javaArgsOverride"].(string), jarNombre) {
-		t.Error("no parchó la instancia NeoCreate")
+	inst := filepath.Dir(cf)
+	if !existe(filepath.Join(inst, "mods", arranqueNombre)) || !existe(filepath.Join(inst, "servers.dat")) {
+		t.Error("faltó el actualizador en mods/ o el servidor en la lista")
 	}
-	if res.Falta || !existe(filepath.Join(dirCurseForge(), "NeoCreate", "servers.dat")) {
-		t.Error("la segunda pasada debe terminar y dejar el servidor en la lista")
+	if b, _ := os.ReadFile(cf); string(b) != `{"name":"NeoCreate","javaArgsOverride":null}` {
+		t.Error("no debe tocar el archivo de CurseForge")
+	}
+	if existe(filepath.Join(dirCurseForge(), "SuperCreate", "mods", arranqueNombre)) {
+		t.Error("tocó la instancia de SuperCreate")
 	}
 	revisar("parchar curseforge")
 

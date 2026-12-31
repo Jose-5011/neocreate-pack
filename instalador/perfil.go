@@ -17,7 +17,10 @@ import (
 	"time"
 )
 
-const jarNombre = "neocreate-actualizador.jar"
+const (
+	jarNombre      = "neocreate-actualizador.jar" // va como -javaagent
+	arranqueNombre = "neocreate-arranque.jar"     // va en mods/, sin argumentos
+)
 
 //go:embed arte/icono-128.png
 var iconoPNG []byte
@@ -309,7 +312,7 @@ func instanciaPrism(inst string, gb int, agente, mc, neoforge string) error {
 }
 
 // Zip importable en CurseForge, con la lanzadera en overrides/.
-func zipCurseForge(destino, jar, mc, neoforge, version string) error {
+func zipCurseForge(destino, jar, mc, neoforge, version string, ramGB int) error {
 	f, err := os.Create(destino)
 	if err != nil {
 		return err
@@ -317,7 +320,7 @@ func zipCurseForge(destino, jar, mc, neoforge, version string) error {
 	defer f.Close()
 	z := zip.NewWriter(f)
 	m := map[string]any{
-		"minecraft":       map[string]any{"version": mc, "modLoaders": []any{map[string]any{"id": "neoforge-" + neoforge, "primary": true}}},
+		"minecraft":       map[string]any{"version": mc, "modLoaders": []any{map[string]any{"id": "neoforge-" + neoforge, "primary": true}}, "recommendedRam": ramGB * 1024},
 		"manifestType":    "minecraftModpack",
 		"manifestVersion": 1,
 		"name":            "NeoCreate",
@@ -334,7 +337,7 @@ func zipCurseForge(destino, jar, mc, neoforge, version string) error {
 	}
 	w, _ = z.Create("overrides/.neocreate/perfil-neocreate") // marcador: ver marcarPerfil
 	w.Write([]byte("perfil creado por el instalador de NeoCreate\n"))
-	w, _ = z.Create("overrides/" + jarNombre)
+	w, _ = z.Create("overrides/mods/" + arranqueNombre)
 	b, err := os.ReadFile(jar)
 	if err != nil {
 		return err
@@ -343,25 +346,6 @@ func zipCurseForge(destino, jar, mc, neoforge, version string) error {
 		return err
 	}
 	return z.Close()
-}
-
-// Pone javaArgsOverride en minecraftinstance.json (campo de CurseForge App). Devuelve si la clave ya existía: si no, no está
-// verificado que esta versión de CurseForge la lea.
-// También sube la memoria (CurseForge deja 4 GB, poco para el pack), salvo que el jugador ya haya elegido la suya.
-func parcharCF(ruta, agente string, ramGB int, ahora time.Time) (clavePresente bool, err error) {
-	m, err := leerJSON(ruta)
-	if err != nil {
-		return false, err
-	}
-	if _, err := respaldar(ruta, ahora); err != nil {
-		return false, err
-	}
-	_, clavePresente = m["javaArgsOverride"]
-	m["javaArgsOverride"] = agente
-	if propia, _ := m["isMemoryOverride"].(bool); !propia && ramGB > 0 {
-		m["isMemoryOverride"], m["allocatedMemory"] = true, ramGB*1024
-	}
-	return clavePresente, guardarJSON(ruta, m)
 }
 
 // Carpeta donde dejar el zip: Escritorio normal, en español, o redirigido a OneDrive; si no, la carpeta personal.

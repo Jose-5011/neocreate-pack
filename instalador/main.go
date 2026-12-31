@@ -19,14 +19,17 @@ import (
 const clienteURL = "https://raw.githubusercontent.com/Jose-5011/neocreate-pack/main/cliente.json"
 
 type cliente struct {
-	Version   string `json:"version"`
-	Minecraft string `json:"minecraft"`
-	Neoforge  string `json:"neoforge"`
-	Lanzadera *struct {
-		Version string `json:"version"`
-		URL     string `json:"url"`
-		SHA256  string `json:"sha256"`
-	} `json:"lanzadera"`
+	Version   string     `json:"version"`
+	Minecraft string     `json:"minecraft"`
+	Neoforge  string     `json:"neoforge"`
+	Lanzadera *jarRemoto `json:"lanzadera"`
+	Arranque  *jarRemoto `json:"arranque"` // el mismo actualizador, pero dentro de mods/ (CurseForge)
+}
+
+type jarRemoto struct {
+	Version string `json:"version"`
+	URL     string `json:"url"`
+	SHA256  string `json:"sha256"`
 }
 
 var (
@@ -153,26 +156,33 @@ func cargarCliente() (*cliente, error) {
 
 // Deja la lanzadera en dir (verificando sha256) y devuelve su ruta.
 func colocarLanzadera(dir string, c *cliente) (string, error) {
+	return colocarJar(dir, jarNombre, c.Lanzadera, *fLanzadera)
+}
+
+// Deja un jar del actualizador en dir, verificado. local: archivo del disco en vez de bajarlo (pruebas).
+func colocarJar(dir, nombre string, l *jarRemoto, local string) (string, error) {
 	if err := os.MkdirAll(dir, 0o755); err != nil {
 		return "", err
 	}
 	rep.etapa(pasoLanzadera)
-	jar := filepath.Join(dir, jarNombre)
-	if *fLanzadera != "" {
-		return jar, copiar(*fLanzadera, jar)
+	jar := filepath.Join(dir, nombre)
+	if local != "" {
+		return jar, copiar(local, jar)
 	}
-	l := c.Lanzadera
+	if l == nil {
+		return "", errors.New("cliente.json no trae " + nombre + "; avísale a José Luis")
+	}
 	if !strings.EqualFold(sha256de(jar), l.SHA256) {
-		info("Bajando la lanzadera " + l.Version + "...")
+		info("Bajando el actualizador " + l.Version + "...")
 		if err := bajar(l.URL, jar); err != nil {
 			return "", err
 		}
 		if got := sha256de(jar); !strings.EqualFold(got, l.SHA256) {
 			os.Remove(jar)
-			return "", fmt.Errorf("la lanzadera bajada no coincide con el sha256 esperado (%s)", got)
+			return "", fmt.Errorf("el actualizador bajado no coincide con el sha256 esperado (%s)", got)
 		}
 	}
-	ok("Lanzadera lista: " + jar)
+	ok("Actualizador listo: " + jar)
 	return jar, nil
 }
 
@@ -425,6 +435,8 @@ func prism(c *cliente) error {
 	return fin("Prism Launcher (Prism descargará NeoForge solo)", "Abre Prism Launcher (si estaba abierto, ciérralo y ábrelo de nuevo).", "Elige la instancia NeoCreate.", "Dale Iniciar: Prism baja NeoForge solo.")
 }
 
+// CurseForge guarda los argumentos de Java en su propia base y pisa los que se escriban en minecraftinstance.json, así que el
+// actualizador va dentro de mods/: NeoForge lo ejecuta antes de cargar los demás.
 func curseforge(c *cliente) error {
 	var insts []string
 	ents, _ := os.ReadDir(dirCurseForge())
@@ -433,51 +445,31 @@ func curseforge(c *cliente) error {
 			insts = append(insts, filepath.Join(dirCurseForge(), e.Name()))
 		}
 	}
+	ram := fmt.Sprintf("Revisa la memoria: en el perfil NeoCreate, menú ⋯ > Opciones del perfil, ponle %d GB. CurseForge deja 4 GB, muy poco para este pack.", memoria())
 	if len(insts) == 0 {
 		rep.plan(pasoLanzadera, "Paquete para importar")
-		jar, err := colocarLanzadera(filepath.Join(os.TempDir(), "neocreate-cf"), c)
+		jar, err := colocarJar(filepath.Join(os.TempDir(), "neocreate-cf"), arranqueNombre, c.Arranque, *fLanzadera)
 		if err != nil {
 			return err
 		}
 		rep.etapa("Paquete para importar")
 		z := filepath.Join(escritorio(casa()), "NeoCreate-CurseForge.zip")
-		if err := zipCurseForge(z, jar, c.Minecraft, c.Neoforge, c.Version); err != nil {
+		if err := zipCurseForge(z, jar, c.Minecraft, c.Neoforge, c.Version, memoria()); err != nil {
 			return err
 		}
 		ok("Creé " + z)
-		info("Impórtalo en CurseForge (Mis modpacks > Importar) y vuelve a este instalador: falta activar los mods.")
-		res.Launcher, res.Falta = "CurseForge", true
-		res.Pasos = []string{"En CurseForge ve a Minecraft > Mis modpacks > Crear perfil personalizado > Importar.", "Elige " + z + ".", "No le des Jugar todavía: abriría sin mods.", "Cierra CurseForge, vuelve a esta ventana y pulsa «Ya lo importé». Si la cerraste, abre otra vez el instalador y elige CurseForge."}
-		return nil
+		return fin("CurseForge", "En CurseForge ve a Minecraft > Mis modpacks > Crear perfil personalizado > Importar.", "Elige "+z+".", ram, "Dale Jugar.")
 	}
 	rep.plan(pasoLanzadera, pasoInstancia)
-	if err := esperarCerrado("CurseForge", "CurseForge.exe", "Overwolf.exe"); err != nil {
-		return err
-	}
 	for _, d := range insts {
-		jar, err := colocarLanzadera(d, c)
-		if err != nil {
+		if _, err := colocarJar(filepath.Join(d, "mods"), arranqueNombre, c.Arranque, *fLanzadera); err != nil {
 			return err
-		}
-		agente, av := argAgente(jar)
-		if av != "" {
-			aviso(av)
 		}
 		rep.etapa(pasoInstancia)
-		presente, err := parcharCF(filepath.Join(d, "minecraftinstance.json"), agente, memoria(), time.Now())
-		if err != nil {
-			return err
-		}
-		if !presente {
-			aviso("Este minecraftinstance.json no traía la clave javaArgsOverride: la escribí, pero NO está verificado que tu CurseForge la lea.")
-			aviso("Si el juego no carga la lanzadera, abre la instancia > Opciones del perfil > Java y pega en argumentos: " + agente)
-		}
-		if err := ponerServidor(d); err != nil {
-			aviso("No pude agregar NeoCreate a la lista de servidores (agrégalo a mano: " + servidorIP + "): " + err.Error())
-		}
-		ok("Instancia parchada: " + d)
+		marcar(d)
+		ok("Perfil listo: " + d)
 	}
-	return fin("CurseForge (abre la instancia NeoCreate)", "Abre CurseForge.", "Ve a Minecraft > Mis modpacks y abre NeoCreate.", "Dale Jugar.")
+	return fin("CurseForge", "Abre CurseForge y ve a Minecraft > Mis modpacks > NeoCreate.", ram, "Dale Jugar.")
 }
 
 func otra(c *cliente) error {

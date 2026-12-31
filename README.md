@@ -9,7 +9,7 @@ Se actualiza solo: al darle **Jugar**, baja únicamente lo que cambió.
 1. Descarga **NeoCreate-Instalador.exe** de *Releases* y ábrelo.
 2. Elige tu launcher: oficial, Prism, CurseForge u otra carpeta.
 3. Elige la memoria: 6 GB como mínimo, 8 GB recomendado.
-   En **CurseForge** son dos pasos: importa el .zip del Escritorio, cierra CurseForge y pulsa *Ya lo importé* en el instalador. Sin eso, el juego abre sin mods.
+   En **CurseForge**, importa el .zip que deja en tu Escritorio y sube la memoria del perfil a 6 u 8 GB: por defecto son 4.
 4. Abre el perfil **NeoCreate** y dale Jugar. La primera vez tarda, porque baja todos los mods.
 
 Windows puede avisar "editor desconocido" porque el instalador no está firmado: *Más información → Ejecutar de todas formas*.
