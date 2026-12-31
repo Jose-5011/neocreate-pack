@@ -1,5 +1,5 @@
 {
- "version": "1.0.1",
+ "version": "1.0.2",
  "minecraft": "1.21.1",
  "neoforge": "21.1.269",
  "servidor": {
@@ -17,6 +17,24 @@
   "sha256": "ecd057fb87bafaa6c247495f3f41946aa8034122fc19ec678adabb6b263fb47f"
  },
  "files": [
+  {
+   "path": "en_espera/arnes-de-tiro-1.0.0.jar",
+   "url": "https://github.com/Jose-5011/neocreate-pack/releases/download/mods-v1.0.0/arnes-de-tiro-1.0.0.jar",
+   "algo": "sha256",
+   "hash": "47f8ea3738e6921418ac210fffd5d1a18d95a80334e73a245356fd2465f450bb"
+  },
+  {
+   "path": "en_espera/cambio-de-forma-1.0.0.jar",
+   "url": "https://github.com/Jose-5011/neocreate-pack/releases/download/mods-v1.0.0/cambio-de-forma-1.0.0.jar",
+   "algo": "sha256",
+   "hash": "06798f9a17818bac097fc2b0a8866091ed5276ceee465e2daba665608d5c1ef9"
+  },
+  {
+   "path": "en_espera/QuickSkin-neoforge-1.21.1-5.1.0.jar",
+   "url": "https://cdn.modrinth.com/data/zAIE84Ch/versions/lKxOdcU0/Quick%20Skin%20-%20NeoForge%20-%201.21.1-5.1.0.jar",
+   "algo": "sha512",
+   "hash": "52bdddc3482ef930be7964f55f4cf67ed434c73c9dd2906f91228eeae76a940d2b24031f60a341e201e9c66f9a943399a6cce136ac7014c6cf6aa87c1168287b"
+  },
   {
    "path": "mods/abyssal_decor_1.21.1_0.11.0_Neoforge.jar",
    "url": "https://cdn.modrinth.com/data/dzmhUvoY/versions/oPxSZMWy/abyssal_decor_1.21.1_0.11.0_Neoforge.jar",
@@ -78,12 +96,6 @@
    "hash": "286127f99708d1e2723e1dcc9104ebcab258f04db92040fc2394e5b7faf36d731ef3b84e592d94ec0d0f7f899eca84f806b1e012223da4894d4d8af5030ffe0f"
   },
   {
-   "path": "mods/arnes-de-tiro-1.0.0.jar",
-   "url": "https://github.com/Jose-5011/neocreate-pack/releases/download/mods-v1.0.0/arnes-de-tiro-1.0.0.jar",
-   "algo": "sha256",
-   "hash": "47f8ea3738e6921418ac210fffd5d1a18d95a80334e73a245356fd2465f450bb"
-  },
-  {
    "path": "mods/artifacts-neoforge-13.2.5.jar",
    "url": "https://cdn.modrinth.com/data/P0Mu4wcQ/versions/lMfuK0o7/artifacts-neoforge-13.2.5.jar",
    "algo": "sha512",
@@ -112,12 +124,6 @@
    "url": "https://mediafilez.forgecdn.net/files/8288/121/BiomesOPlenty-neoforge-1.21.1-21.1.0.14.jar",
    "algo": "sha1",
    "hash": "6a12e1a249d074fb18f07d1f141b80ca2885e2be"
-  },
-  {
-   "path": "mods/cambio-de-forma-1.0.0.jar",
-   "url": "https://github.com/Jose-5011/neocreate-pack/releases/download/mods-v1.0.0/cambio-de-forma-1.0.0.jar",
-   "algo": "sha256",
-   "hash": "06798f9a17818bac097fc2b0a8866091ed5276ceee465e2daba665608d5c1ef9"
   },
   {
    "path": "mods/carry_on_bug_fix-1.21.1-neoforge-1.2.0.jar",
@@ -910,12 +916,6 @@
    "url": "https://mediafilez.forgecdn.net/files/10361/212/quantified-api-omni-2.2.5.jar",
    "algo": "sha1",
    "hash": "c6f45406e98250543778cce0a5d00401fa4f4a4f"
-  },
-  {
-   "path": "mods/QuickSkin-neoforge-1.21.1-5.1.0.jar",
-   "url": "https://cdn.modrinth.com/data/zAIE84Ch/versions/lKxOdcU0/Quick%20Skin%20-%20NeoForge%20-%201.21.1-5.1.0.jar",
-   "algo": "sha512",
-   "hash": "52bdddc3482ef930be7964f55f4cf67ed434c73c9dd2906f91228eeae76a940d2b24031f60a341e201e9c66f9a943399a6cce136ac7014c6cf6aa87c1168287b"
   },
   {
    "path": "mods/RamadanDelight-1.21.1-1.7.jar",

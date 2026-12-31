@@ -56,11 +56,6 @@ hash = "21347d7f9c96cebacb7238dbef2670e2906a11572606016c8184e9485947dacc"
 metafile = true
 
 [[files]]
-file = "mods/arnes-de-tiro.pw.toml"
-hash = "82c5c95eb2b7ff131760457f4c1cf79b8f654f293fe4a9fce8bb8cf4e6a189ae"
-metafile = true
-
-[[files]]
 file = "mods/artifacts.pw.toml"
 hash = "416b7f130791397fb2ceb9e89ce3fd0e870f207c8e40b759c069cb58b7544314"
 metafile = true
@@ -83,11 +78,6 @@ metafile = true
 [[files]]
 file = "mods/biomes-o-plenty.pw.toml"
 hash = "f6f723c2d15da3b36a2c29408deb914f6c4bdbe4a20aa652f3f07642011fce8e"
-metafile = true
-
-[[files]]
-file = "mods/cambio-de-forma.pw.toml"
-hash = "ebb50622e211c731112f5c7287dec0d98246fe373aae0a7f3f11389d449420ea"
 metafile = true
 
 [[files]]
@@ -748,11 +738,6 @@ metafile = true
 [[files]]
 file = "mods/quantified-api.pw.toml"
 hash = "5ad792373c8be60dc409db61163844bdc58b1ffeb82571b3978f5a2a9edec99d"
-metafile = true
-
-[[files]]
-file = "mods/quick-skin.pw.toml"
-hash = "ae54afa37b8ad053d0b64a1c9770ff14f757a558f039e7209574fe54a78f1ef4"
 metafile = true
 
 [[files]]
