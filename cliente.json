@@ -18,24 +18,6 @@
  },
  "files": [
   {
-   "path": "en_espera/arnes-de-tiro-1.0.0.jar",
-   "url": "https://github.com/Jose-5011/neocreate-pack/releases/download/mods-v1.0.0/arnes-de-tiro-1.0.0.jar",
-   "algo": "sha256",
-   "hash": "47f8ea3738e6921418ac210fffd5d1a18d95a80334e73a245356fd2465f450bb"
-  },
-  {
-   "path": "en_espera/cambio-de-forma-1.0.0.jar",
-   "url": "https://github.com/Jose-5011/neocreate-pack/releases/download/mods-v1.0.0/cambio-de-forma-1.0.0.jar",
-   "algo": "sha256",
-   "hash": "06798f9a17818bac097fc2b0a8866091ed5276ceee465e2daba665608d5c1ef9"
-  },
-  {
-   "path": "en_espera/QuickSkin-neoforge-1.21.1-5.1.0.jar",
-   "url": "https://cdn.modrinth.com/data/zAIE84Ch/versions/lKxOdcU0/Quick%20Skin%20-%20NeoForge%20-%201.21.1-5.1.0.jar",
-   "algo": "sha512",
-   "hash": "52bdddc3482ef930be7964f55f4cf67ed434c73c9dd2906f91228eeae76a940d2b24031f60a341e201e9c66f9a943399a6cce136ac7014c6cf6aa87c1168287b"
-  },
-  {
    "path": "mods/abyssal_decor_1.21.1_0.11.0_Neoforge.jar",
    "url": "https://cdn.modrinth.com/data/dzmhUvoY/versions/oPxSZMWy/abyssal_decor_1.21.1_0.11.0_Neoforge.jar",
    "algo": "sha512",
