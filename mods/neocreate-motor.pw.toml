@@ -1,0 +1,8 @@
+name = "Motor de Bote de NeoCreate"
+filename = "neocreate-motor-1.0.0.jar"
+side = "both"
+
+[download]
+url = "https://github.com/Jose-5011/neocreate-pack/releases/download/mods-v1.0.0/neocreate-motor-1.0.0.jar"
+hash-format = "sha256"
+hash = "e96de2cf39f7eed181535c762deda64500357afcd86d4c9cd15372af9c6c378a"
