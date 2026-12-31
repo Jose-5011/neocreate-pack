@@ -1,12 +1,12 @@
 name = "NeoCreate"
 author = "José Luis"
-version = "1.0.5"
+version = "1.0.6"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "618c2471c543c9ac240e024c584d47de0e17973c19f9654a7a1d35db89dcf9ee"
+hash = "e06801eb7ff94ee516dd706a8a0e4107fc5ce822b029e045f32629a2140051a2"
 
 [versions]
 minecraft = "1.21.1"

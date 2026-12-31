@@ -1,5 +1,5 @@
 {
- "version": "1.0.5",
+ "version": "1.0.6",
  "minecraft": "1.21.1",
  "neoforge": "21.1.269",
  "servidor": {
@@ -893,6 +893,12 @@
    "hash": "fc564e55e8cc2050261db9540afbdbab9ebf6559c1c5cae58ab4a3d4d1b7f1b0842459e5ea1bc780e03fed620a0a2af6bbe1eace037d6a1411ae853dc5e77dae"
   },
   {
+   "path": "mods/neocreate-aviso-1.0.0.jar",
+   "url": "https://github.com/Jose-5011/neocreate-pack/releases/download/mods-v1.0.0/neocreate-aviso-1.0.0.jar",
+   "algo": "sha256",
+   "hash": "759ec5a53953fcde2e4c8d0e70ed71b420d5d8c4c95785bd5089478ae26f6218"
+  },
+  {
    "path": "mods/nydelight-1.21.1-2.0.3.jar",
    "url": "https://mediafilez.forgecdn.net/files/10464/313/nydelight-1.21.1-2.0.3.jar",
    "algo": "sha1",
@@ -1065,6 +1071,12 @@
    "url": "https://mediafilez.forgecdn.net/files/9255/92/smoothchunk-1.21-4.4.jar",
    "algo": "sha1",
    "hash": "b6c0da613301b9bfa4487bac9743f66c5a9e2711"
+  },
+  {
+   "path": "mods/sodium-extra-neoforge-0.9.7+mc1.21.1.jar",
+   "url": "https://cdn.modrinth.com/data/PtjYWJkn/versions/EFEzBx1v/sodium-extra-neoforge-0.9.7%2Bmc1.21.1.jar",
+   "algo": "sha512",
+   "hash": "45234810328b42b9feb5aa4d86c40247d9e8ab1aeaee7aa5c541e0e0a77ca0731034649b7e2b6cd96f076220fb95f5f2d64e87c2e390edfa623570e0a342f6b6"
   },
   {
    "path": "mods/sodium-neoforge-0.8.15-mc1.21.1.jar",

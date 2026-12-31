@@ -731,6 +731,11 @@ hash = "f4e01222594116f7ebe3bd3908ae066550172eafb9a1ef383b277be569c38e45"
 metafile = true
 
 [[files]]
+file = "mods/neocreate-aviso.pw.toml"
+hash = "29e691a3108877dbc887ab89b0b873fe7902530b1145d1d0e9c2c59a63a28264"
+metafile = true
+
+[[files]]
 file = "mods/new-year-s-delight.pw.toml"
 hash = "c38419db84654dcb83fc4fa11b2eb4ca3f2cafd6ddd17406aad4ab927887425f"
 metafile = true
@@ -873,6 +878,11 @@ metafile = true
 [[files]]
 file = "mods/smoothchunk-mod.pw.toml"
 hash = "2c01133ec6ecf7eb9db0768e5b22486cc001a8a9905a6166f3ddc1ef42020da1"
+metafile = true
+
+[[files]]
+file = "mods/sodium-extra.pw.toml"
+hash = "7a30ecc75cffce478cfc5def3a8be5beb4d1cfebab075c4639f579e530e79b24"
 metafile = true
 
 [[files]]
