@@ -1,0 +1,13 @@
+name = "Apple Delight"
+filename = "appledelight_neoforge_1.21.1_v1.1.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "a60e385d5622b3025dcdfa34af2692d077f43426"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9689666
+project-id = 1772939

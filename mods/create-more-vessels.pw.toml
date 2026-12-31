@@ -1,0 +1,13 @@
+name = "Create More Vessels"
+filename = "create_mv-0.1.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "5d615d233b2ba7abab9754387bf8001eff7a769e"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8501386
+project-id = 1623784

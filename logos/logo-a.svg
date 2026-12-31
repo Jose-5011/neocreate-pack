@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-label="NeoCreate">
+  <title>NeoCreate — N con biela</title>
+  <rect x="48" y="48" width="128" height="416" rx="22" fill="#b5651d"/>
+  <path d="M70 48h10v416h-10a22 22 0 0 1-22-22V70a22 22 0 0 1 22-22z" fill="#dd8d45"/>
+  <rect x="336" y="48" width="128" height="416" rx="22" fill="#b5651d"/>
+  <path d="M358 48h10v416h-10a22 22 0 0 1-22-22V70a22 22 0 0 1 22-22z" fill="#dd8d45"/>
+  <circle cx="112" cy="304" r="17" fill="#173c47"/>
+  <circle cx="112" cy="408" r="17" fill="#173c47"/>
+  <circle cx="400" cy="104" r="17" fill="#173c47"/>
+  <circle cx="400" cy="208" r="17" fill="#173c47"/>
+  <path d="M153 71L441 359L359 441L71 153z" fill="#173c47"/>
+  <circle cx="112" cy="112" r="90" fill="#173c47"/>
+  <circle cx="400" cy="400" r="90" fill="#173c47"/>
+  <path d="M141 83L429 371L371 429L83 141z" fill="#c9d1d6"/>
+  <circle cx="112" cy="112" r="72" fill="#c9d1d6"/>
+  <circle cx="400" cy="400" r="72" fill="#c9d1d6"/>
+  <path d="M217.3 194.7L317.3 294.7L294.7 317.3L194.7 217.3z" fill="#173c47"/>
+  <circle cx="112" cy="112" r="38" fill="#173c47"/>
+  <circle cx="400" cy="400" r="38" fill="#173c47"/>
+  <circle cx="112" cy="112" r="22" fill="#ff7a1f"/>
+  <circle cx="400" cy="400" r="22" fill="#ff7a1f"/>
+</svg>

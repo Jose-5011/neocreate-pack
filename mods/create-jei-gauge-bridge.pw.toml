@@ -1,0 +1,13 @@
+name = "Create JEI Gauge Bridge"
+filename = "create_jei_gauge_bridge-0.2.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "99a86cdc2faf3ef76e5cd2c936f37c6ee03991a7"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9764538
+project-id = 1820198

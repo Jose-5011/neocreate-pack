@@ -1,0 +1,13 @@
+name = "New Year's Delight"
+filename = "nydelight-1.21.1-2.0.3.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "33fe1f0f6551256fb733ad45c32b21f7acddeee3"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10464313
+project-id = 1451118

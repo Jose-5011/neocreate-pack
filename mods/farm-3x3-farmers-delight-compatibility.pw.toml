@@ -1,0 +1,13 @@
+name = "Farm 3x3 Farmer's Delight Compatibility"
+filename = "farm-3x3-farmers-delight-compatibility-2.4.X-neoforge.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/gDrMYkTU/versions/ubexVRJh/farm-3x3-farmers-delight-compatibility-2.4.X.jar"
+hash-format = "sha512"
+hash = "d25813cf5092698e193927eba47e4be6483fcbd36f9018314f411539201d56153b31f619c6eaf98c1ef6d4c644a66b4b001fbf692e4c527bda604bf2b0a57ec2"
+
+[update]
+[update.modrinth]
+mod-id = "gDrMYkTU"
+version = "ubexVRJh"

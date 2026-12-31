@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2121 512" role="img" aria-label="NeoCreate">
+  <title>NeoCreate — N con biela</title>
+  <rect x="48" y="48" width="128" height="416" rx="22" fill="#b5651d"/>
+  <path d="M70 48h10v416h-10a22 22 0 0 1-22-22V70a22 22 0 0 1 22-22z" fill="#dd8d45"/>
+  <rect x="336" y="48" width="128" height="416" rx="22" fill="#b5651d"/>
+  <path d="M358 48h10v416h-10a22 22 0 0 1-22-22V70a22 22 0 0 1 22-22z" fill="#dd8d45"/>
+  <circle cx="112" cy="304" r="17" fill="#173c47"/>
+  <circle cx="112" cy="408" r="17" fill="#173c47"/>
+  <circle cx="400" cy="104" r="17" fill="#173c47"/>
+  <circle cx="400" cy="208" r="17" fill="#173c47"/>
+  <path d="M153 71L441 359L359 441L71 153z" fill="#173c47"/>
+  <circle cx="112" cy="112" r="90" fill="#173c47"/>
+  <circle cx="400" cy="400" r="90" fill="#173c47"/>
+  <path d="M141 83L429 371L371 429L83 141z" fill="#c9d1d6"/>
+  <circle cx="112" cy="112" r="72" fill="#c9d1d6"/>
+  <circle cx="400" cy="400" r="72" fill="#c9d1d6"/>
+  <path d="M217.3 194.7L317.3 294.7L294.7 317.3L194.7 217.3z" fill="#173c47"/>
+  <circle cx="112" cy="112" r="38" fill="#173c47"/>
+  <circle cx="400" cy="400" r="38" fill="#173c47"/>
+  <circle cx="112" cy="112" r="22" fill="#ff7a1f"/>
+  <circle cx="400" cy="400" r="22" fill="#ff7a1f"/>
+  <rect x="560" y="76" width="1521" height="360" rx="40" fill="#b5651d"/>
+  <rect x="576" y="92" width="1489" height="328" rx="26" fill="#173c47"/>
+  <circle cx="606" cy="122" r="9" fill="#b5651d"/>
+  <circle cx="606" cy="390" r="9" fill="#b5651d"/>
+  <circle cx="2035" cy="122" r="9" fill="#b5651d"/>
+  <circle cx="2035" cy="390" r="9" fill="#b5651d"/>
+  <path d="M664 349L664 163M767 349L767 163M923 181L833 181L833 331L923 331M833 256L901.1 256M1004.2 181L1044.2 181L1070.2 207L1070.2 305L1044.2 331L1004.2 331L978.2 305L978.2 207L1004.2 181z" fill="none" stroke="#ff7a1f" stroke-width="36" stroke-linejoin="miter" stroke-miterlimit="2"/>
+  <path d="M646 163L682 163L785 349L749 349z" fill="#ff7a1f"/>
+  <path d="M1228.2 235L1228.2 207L1202.2 181L1162.2 181L1136.2 207L1136.2 305L1162.2 331L1202.2 331L1228.2 305L1228.2 277M1294.2 349L1294.2 181L1360.2 181L1386.2 207L1386.2 236L1360.2 262L1294.2 262M1542.1 181L1452.2 181L1452.2 331L1542.1 331M1452.2 256L1520.2 256M1597.3 349L1597.3 207L1623.3 181L1663.3 181L1689.3 207L1689.3 349M1597.3 271L1689.3 271M1748.1 181L1859.1 181M1803.6 181L1803.6 349M2007.8 181L1917.9 181L1917.9 331L2007.8 331M1917.9 256L1985.9 256" fill="none" stroke="#f3ead9" stroke-width="36" stroke-linejoin="miter" stroke-miterlimit="2"/>
+  <path d="M1314.8 262L1350.8 262L1404.2 349L1368.2 349z" fill="#f3ead9"/>
+</svg>

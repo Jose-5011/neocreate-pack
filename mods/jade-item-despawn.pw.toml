@@ -1,0 +1,13 @@
+name = "Jade Item Despawn"
+filename = "jadeitemdespawn-neoforge-1.21.1-1.0.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "e6252c6fffde954b3afa0b492d39f7c4557cb936"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9925054
+project-id = 1841483

@@ -1,0 +1,13 @@
+name = "Akonadi Horsin Around TaCZ Com"
+filename = "akonadihorsinaroundtaczcompat-0.1.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "5edc73cbcc403e428b7e4294155e3299e6ff3394"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10315462
+project-id = 1875880

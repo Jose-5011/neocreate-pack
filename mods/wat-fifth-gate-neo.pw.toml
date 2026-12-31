@@ -1,0 +1,8 @@
+name = "TaCZ Weapons and Tactics"
+filename = "WaT-Fifth-Gate-Neo.jar"
+side = "both"
+
+[download]
+url = "https://github.com/Jose-5011/neocreate-pack/releases/download/mods-v1.0.0/WaT-Fifth-Gate-Neo.jar"
+hash-format = "sha256"
+hash = "f3b0104fec92282f833fca80296aed912c7a79cd69b4f7a812dcf85d3e01ce03"

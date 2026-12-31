@@ -1,0 +1,13 @@
+name = "Handheld Radio"
+filename = "handheldradio-4.6.0.0-3.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "e085d63764be1dee4518ed3a807d6a42a319de86"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10651329
+project-id = 1909125

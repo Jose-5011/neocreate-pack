@@ -1,0 +1,13 @@
+name = "Create: PetroPower"
+filename = "createpetropower-neoforge-1.21.1-1.0.6.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "54a355b16c66ef668f3f265af2e9ccd02128aae1"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10556781
+project-id = 1856226

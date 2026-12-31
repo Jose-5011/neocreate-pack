@@ -1,0 +1,13 @@
+name = "Megaton"
+filename = "Megaton-1.11.1-1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "9e1303943a39586e1504db4d92e9dcf2ff0bd0cd"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10662421
+project-id = 1896177

@@ -1,0 +1,13 @@
+name = "Effortless Building Expanded"
+filename = "effortlessbuildingexpanded-neoforge-1.21.1-7.1.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "a5e8b8af9179bd64706fa23feec1d3bd6d4cf469"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10630171
+project-id = 1414718

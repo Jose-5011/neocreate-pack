@@ -1,0 +1,13 @@
+name = "JEI++(JEI Plus)"
+filename = "jei_plus_plus-1.1.2-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/rWvilYPW/versions/oilhQLQJ/jei_plus_plus-1.1.2-1.21.1.jar"
+hash-format = "sha512"
+hash = "3f6aa25fd6de3c5591747da36c4ab6d8c1a12b0851face148d15ca43dd92f3943034a89101d14113b5021966f5077ae872f46d5782c77865ea7c35914ea1b5e1"
+
+[update]
+[update.modrinth]
+mod-id = "rWvilYPW"
+version = "oilhQLQJ"

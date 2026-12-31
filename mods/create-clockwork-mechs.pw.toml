@@ -1,0 +1,13 @@
+name = "Create: Clockwork Mechs"
+filename = "clockworkmechs-1.0.1-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "a2352f282fc5795f075113568643d7762d7878d0"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10218117
+project-id = 1866051

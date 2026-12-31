@@ -1,0 +1,13 @@
+name = "Create: EntityControl"
+filename = "CreateEntityControl-0.6.16.11-6.0.x-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/43gwKokf/versions/nGYDrCDH/CreateEntityControl-0.6.16.11-6.0.x-neoforge-1.21.1.jar"
+hash-format = "sha512"
+hash = "06b2b443e7e851d2c10bc711be69da02ee8885d69fde37145061053930f0f43129908025df1b56ef18f500eb02e9ff9f5fc59a7d34f9b639c25b3156abb5b3a9"
+
+[update]
+[update.modrinth]
+mod-id = "43gwKokf"
+version = "nGYDrCDH"

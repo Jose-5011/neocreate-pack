@@ -1,0 +1,13 @@
+name = "Tellus"
+filename = "Tellus-neoforge-1.21.1-0.8.4.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/tTcL5uOD/versions/RW0TPkvS/Tellus-neoforge-1.21.1-0.8.4.jar"
+hash-format = "sha512"
+hash = "1a8b4b06768318eb159dd828542ec904e2693088262b5a78f6510b79a2197ff56e8a78c0d3490446ba761c878839cd1fec97bc315f2e76f882908b6eec6c8098"
+
+[update]
+[update.modrinth]
+mod-id = "tTcL5uOD"
+version = "RW0TPkvS"

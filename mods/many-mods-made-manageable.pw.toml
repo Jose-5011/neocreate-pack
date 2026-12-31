@@ -1,0 +1,13 @@
+name = "MMMMM"
+filename = "mmmmm-1.0.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/QwMivDap/versions/qwinBPhz/mmmmm-1.0.2.jar"
+hash-format = "sha512"
+hash = "b9ba11c8b16e1e4ac463b78cd3921e862fb81a1ba86c1aca7c392a641075e83e40d123da409be4576667645ba7e636f04350412536b93b1a52081991af6b38ad"
+
+[update]
+[update.modrinth]
+mod-id = "QwMivDap"
+version = "qwinBPhz"

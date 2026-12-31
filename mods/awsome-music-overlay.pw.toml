@@ -1,0 +1,13 @@
+name = "Awsome Music Overlay"
+filename = "AMO-1.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/VPX9vMQT/versions/JqCSCVfE/AMO-1.0.jar"
+hash-format = "sha512"
+hash = "c97d569252877085f77d76725a142f21a1e201ebd8a603e89ac6000c6460cdad49d03fee42382cca628b4399916718ec7137fe7abecda00ecac029533fead98c"
+
+[update]
+[update.modrinth]
+mod-id = "VPX9vMQT"
+version = "JqCSCVfE"

@@ -1,0 +1,13 @@
+name = "MemorySweep"
+filename = "MemorySweep-1.21.1-neoforge-2.0.3-fix.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "95cd147b2cfadc3015d9ebd77f34a735b86fd806"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 6686731
+project-id = 784959

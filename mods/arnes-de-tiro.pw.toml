@@ -1,0 +1,8 @@
+name = "Arnés de Tiro"
+filename = "arnes-de-tiro-1.0.0.jar"
+side = "both"
+
+[download]
+url = "https://github.com/Jose-5011/neocreate-pack/releases/download/mods-v1.0.0/arnes-de-tiro-1.0.0.jar"
+hash-format = "sha256"
+hash = "47f8ea3738e6921418ac210fffd5d1a18d95a80334e73a245356fd2465f450bb"

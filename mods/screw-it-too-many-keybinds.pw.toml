@@ -1,0 +1,13 @@
+name = "Screw it, Too Many Keybinds"
+filename = "keywheel-neoforge-1.2.2-1.21.1-java21.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "5b8c3dbe7ebe69d7c4efe73db194432a32b61e81"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10667638
+project-id = 1569840

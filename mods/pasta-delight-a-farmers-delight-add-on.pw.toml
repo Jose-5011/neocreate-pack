@@ -1,0 +1,13 @@
+name = "Pasta Delight (A Farmer's Delight Add-on)"
+filename = "pastadelight-neoforge-1.21.1-1.0.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/k9d5eBm1/versions/1ujlp1C9/pastadelight-neoforge-1.21.1-1.0.0.jar"
+hash-format = "sha512"
+hash = "6dd351397c0167f947611911f23cc912f2efd452617a9dd5a52a3891579bf4751719d646260c157c08fb82c0a7c7b08c491d43b621f3e250254ece19090c9994"
+
+[update]
+[update.modrinth]
+mod-id = "k9d5eBm1"
+version = "1ujlp1C9"

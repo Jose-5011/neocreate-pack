@@ -1,0 +1,13 @@
+name = "TaCZ Kill Feed"
+filename = "tacz-kill-feed-1.21.1-neoforge-1.0.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "51ddca42e34c00d1d859d0a46c7b0392f190088e"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8647095
+project-id = 1652274

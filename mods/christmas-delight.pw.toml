@@ -1,0 +1,13 @@
+name = "Christmas Delight"
+filename = "christmas-delight-neoforge-1.21.1-1.1.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "14c9b74c8ead7a5e9c7d81f9228c25d343c59685"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9846406
+project-id = 1134366

@@ -1,0 +1,13 @@
+name = "Create: Ad Astra Compatibility"
+filename = "create_ad_astra_compat-neoforge-1.21.1-1.0.3.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "e99b98fbf8248b87931951037a6e6cbd4c31cd7a"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10313885
+project-id = 1001456

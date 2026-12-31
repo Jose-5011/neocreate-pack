@@ -1,0 +1,13 @@
+name = "Create: Aero Missiles"
+filename = "create_aero_missiles-1.21.1-2.1.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "6f02ccea0701db939bbd5b37a54b7ec0a33c351f"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10271277
+project-id = 1847344

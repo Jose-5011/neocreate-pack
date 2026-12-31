@@ -1,0 +1,13 @@
+name = "TaCZ Ad Astra Arm Fix"
+filename = "taczadastrafix-neoforge-1.21.1-1.1.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "d19676303b20a27deef1d76bc0f3cb8c28da27b6"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9551904
+project-id = 1734380

@@ -1,0 +1,13 @@
+name = "TeamPins - Shared FTB Team Map"
+filename = "teampins-neoforge-mc1.21.1-2.0.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "cbf5fa27e41278be97a000771d33e528d609fd8f"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10502063
+project-id = 1675175

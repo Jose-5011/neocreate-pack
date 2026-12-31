@@ -1,0 +1,13 @@
+name = "Kazakh Delight"
+filename = "kazakh_delight-1.0.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "5cb4433fd1a650879e86557e8485d7fd51d1e026"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8132016
+project-id = 1551230

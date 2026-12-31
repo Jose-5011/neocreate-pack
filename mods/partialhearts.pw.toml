@@ -1,0 +1,13 @@
+name = "PartialHearts"
+filename = "partialhearts-neoforge-1.1.2-1.21.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/yCDCIq0C/versions/zRcMbms5/partialhearts-neoforge-1.1.2-1.21.jar"
+hash-format = "sha512"
+hash = "a6925fd6778a814b2ffa81f7dde2c2a6b39001b28fdabc34223aa548e036d4a667a7905d0faef471a3adaf3c5048ce76677a99a6e57e07d7ec62cd2e26951762"
+
+[update]
+[update.modrinth]
+mod-id = "yCDCIq0C"
+version = "zRcMbms5"

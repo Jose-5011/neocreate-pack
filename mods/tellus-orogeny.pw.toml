@@ -1,0 +1,8 @@
+name = "Tellus Orogeny"
+filename = "tellus_orogeny-0.8.24.1.jar"
+side = "both"
+
+[download]
+url = "https://github.com/DLAutyba/tellus-orogeny/releases/download/v0.8.24.1/tellus_orogeny-0.8.24.1.jar"
+hash-format = "sha256"
+hash = "5fec9617c4ce0c1a11345534b068792f71cbd3ebd9adb16284044d5cb040ceac"

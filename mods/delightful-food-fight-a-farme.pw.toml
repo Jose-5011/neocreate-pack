@@ -1,0 +1,13 @@
+name = "Delightful Food Fight (A Farme"
+filename = "delightful-food-fight_neoforge-1.21.1_2.0.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "56a7e7faee317a0733643937cbb46b0cacbef0e1"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9865727
+project-id = 1650665

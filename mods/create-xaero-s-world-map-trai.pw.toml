@@ -1,0 +1,13 @@
+name = "Create: Xaero's World Map Trai"
+filename = "createxaerosworldmaptraintracker-1.1.0.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "4b952a44b322d2940564d4893992202e2ba8516a"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10047248
+project-id = 1741957

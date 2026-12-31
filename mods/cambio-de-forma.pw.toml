@@ -1,0 +1,8 @@
+name = "Cambio de Forma"
+filename = "cambio-de-forma-1.0.0.jar"
+side = "both"
+
+[download]
+url = "https://github.com/Jose-5011/neocreate-pack/releases/download/mods-v1.0.0/cambio-de-forma-1.0.0.jar"
+hash-format = "sha256"
+hash = "06798f9a17818bac097fc2b0a8866091ed5276ceee465e2daba665608d5c1ef9"

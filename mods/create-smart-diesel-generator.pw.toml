@@ -1,0 +1,13 @@
+name = "Create Smart Diesel Generator"
+filename = "create_smart_diesel_generator-1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "3c6f2a50ce1cefcf93c3c001da2e6a07ae2e793e"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10536284
+project-id = 1614257
