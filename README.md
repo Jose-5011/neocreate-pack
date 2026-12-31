@@ -1,5 +1,7 @@
 # NeoCreate: pack de jugadores
 
+> **En pruebas.** Todavía faltan mods y la dirección del servidor. No lo instales aún. Ver `PENDIENTES.md`.
+
 Pack del servidor **NeoCreate** (Minecraft 1.21.1 · NeoForge 21.1.269).
 Se actualiza solo: al darle **Jugar**, baja únicamente lo que cambió.
 

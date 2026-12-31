@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<title>NeoCreate · Instalador</title>
+<style>
+:root{
+  --fondo:#0d2129; --panel:#12303a; --panel2:#173c47; --hundido:#091a20; --borde:#28525f; --borde2:#46727f;
+  --texto:#f3ead9; --tenue:#adc0c6; --acero:#c9d1d6; --cobre:#b5651d; --cobre2:#eba566; --brasa:#ff7a1f;
+  --bien:#6fcfb0; --bien2:#3fa587; --rojo:#ff9b85; --tinta:#1c0e04;
+  --titulos:"Bahnschrift","Segoe UI Variable Display","Segoe UI",sans-serif;
+  --mono:"Cascadia Mono",Consolas,monospace;
+}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--fondo);color:var(--texto);
+  font:14px/1.45 "Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}
+.app{display:flex;flex-direction:column;height:100vh}
+:focus-visible{outline:2px solid var(--brasa);outline-offset:2px}
+/* Cabecera */
+header{position:relative;height:127px;background:#173c47;flex:none;overflow:hidden;border-bottom:3px solid var(--cobre)}
+header .arte{position:absolute;right:0;top:0;width:1000px;height:124px;image-rendering:pixelated}
+header .marca{position:absolute;left:28px;top:0;bottom:0;display:flex;align-items:center;gap:18px}
+header .marca img{width:96px;height:96px;image-rendering:pixelated}
+header h1{margin:0;font:700 40px/1 var(--titulos);letter-spacing:.3px;color:var(--texto)}
+header h1 span{color:var(--brasa)}
+header .sub{margin-top:7px;color:var(--acero);font-size:13px}
+header .sub b{color:var(--texto);font-weight:600}
+/* Pasos: válvulas sobre una tubería */
+nav{display:flex;align-items:center;padding:11px 28px;background:var(--hundido);border-bottom:1px solid var(--borde);flex:none}
+nav .p{display:flex;align-items:center;gap:8px;color:var(--tenue);font-size:12.5px;white-space:nowrap}
+nav .p i{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font-style:normal;font-size:11.5px;font-weight:700;
+  border:2px solid var(--borde2);color:var(--tenue);background:var(--panel)}
+nav .p.act{color:var(--texto);font-weight:600} nav .p.act i{border-color:var(--brasa);color:var(--tinta);background:var(--brasa)}
+nav .p.hecho{color:var(--acero)} nav .p.hecho i{border-color:var(--cobre2);background:var(--cobre2);color:var(--tinta)}
+nav .p.fallo i{border-color:var(--rojo);background:var(--rojo);color:var(--tinta)}
+nav .l{flex:1;height:4px;border-radius:2px;margin:0 10px;background:var(--borde)} nav .l.hecho{background:var(--cobre)}
+/* Contenido */
+main{flex:1;position:relative;overflow:hidden}
+section{position:absolute;inset:0;padding:18px 28px 12px;display:none;overflow:auto}
+section.vis{display:block;animation:entra .2s ease-out}
+@keyframes entra{from{opacity:0}to{opacity:1}}
+h2{margin:0 0 5px;font:600 23px/1.2 var(--titulos)}
+p.lead{margin:0 0 12px;color:var(--tenue)}
+.tarjeta{background:var(--panel);border:1px solid var(--borde);border-radius:8px;padding:12px 18px}
+.rotulo{font-weight:600;margin-bottom:8px}
+.etq{font-weight:400;color:var(--tenue);font-size:12.5px}
+.fila{display:flex;gap:14px}
+.puntos{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.puntos li{display:flex;gap:11px;align-items:flex-start}
+.puntos li svg{flex:none;margin-top:1px}
+.lateral{flex:1;display:flex;flex-direction:column;gap:8px;justify-content:center}
+.versiones{display:grid;gap:6px}
+.chip{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 11px;border-radius:6px;background:var(--hundido);border:1px solid var(--borde);font-size:12.5px;color:var(--tenue)}
+.chip b{color:var(--texto);font-weight:600}
+.chip.mal{border-color:#8a4a3c;color:var(--rojo)}
+/* Tarjetas de launcher */
+.launchers{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:4px}
+.lan{position:relative;border:2px solid var(--borde);border-radius:8px;padding:16px 12px 14px;text-align:center;cursor:pointer;background:var(--panel);transition:border-color .12s,background .12s}
+.lan:hover{border-color:var(--borde2)}
+.lan.sel{border-color:var(--brasa);background:var(--panel2)}
+.lan.no{cursor:not-allowed;background:transparent;border-style:dashed}.lan.no:hover{border-color:var(--borde)}
+.lan.no .ico{opacity:.4;filter:grayscale(.7)} .lan.no h3{color:var(--tenue)}
+.lan .ico{width:64px;height:64px;margin:4px auto 10px;display:block}
+.lan h3{margin:0;font-size:14.5px}
+.lan small{display:block;color:var(--tenue);font-size:12px;line-height:1.35;margin-top:4px;min-height:33px}
+.lan .est{display:inline-block;margin-top:8px;font-size:11.5px;font-weight:600;color:var(--bien)}
+.lan .est.manual{color:var(--cobre2)}
+.lan.no .est{color:var(--tenue);font-weight:400}
+.lan .marcaSel{position:absolute;top:9px;right:9px;width:20px;height:20px;border-radius:50%;background:var(--brasa);display:none;place-items:center}
+.lan.sel .marcaSel{display:grid}
+.otraCarpeta{margin-top:14px;display:none;gap:8px;align-items:center}
+.otraCarpeta.vis{display:flex}
+input[type=text]{flex:1;min-width:0;background:var(--hundido);border:1px solid var(--borde2);color:var(--texto);border-radius:6px;padding:9px 11px;font:13px var(--mono);user-select:text;-webkit-user-select:text}
+input[type=text]::placeholder{color:#8fa5ac;font-family:"Segoe UI Variable Text","Segoe UI",sans-serif}
+input[type=text]:focus{outline:none;border-color:var(--brasa)}
+/* RAM */
+.ram{display:flex;align-items:center;gap:18px}
+.ram .num{font:600 36px/1 var(--titulos);color:var(--texto);min-width:96px;text-align:right;font-variant-numeric:tabular-nums}
+.ram .num small{font-size:16px;color:var(--tenue);margin-left:5px}
+input[type=range]{-webkit-appearance:none;appearance:none;flex:1;height:8px;border-radius:4px;background:linear-gradient(90deg,var(--cobre) var(--pct,30%),var(--hundido) var(--pct,30%));outline-offset:10px}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;border-radius:50%;background:var(--brasa);border:3px solid var(--texto);cursor:pointer}
+.escalaRam{display:flex;justify-content:space-between;color:var(--tenue);font-size:12px;margin:4px 0 0 114px}
+.nota{color:var(--tenue);font-size:12.5px;margin-top:6px}
+#resumen{gap:6px}
+.nota.aviso{color:var(--cobre2)}
+/* Instalación: la barra es un tubo con bridas de acero */
+.barra{height:20px;background:var(--hundido);border:3px solid var(--acero);border-width:0 7px;border-radius:4px;overflow:hidden;box-shadow:inset 0 0 0 1px var(--borde)}
+.barra>div{height:100%;width:0;background:linear-gradient(180deg,#b5561a,#ffa05c 32%,var(--brasa) 60%,#a34a12);transition:width .3s ease}
+.pct{display:flex;justify-content:space-between;margin:8px 0 12px;color:var(--tenue);font-size:13px}
+.pct b{color:var(--texto);font-variant-numeric:tabular-nums}
+.lista{list-style:none;margin:0;padding:0;display:grid;gap:2px}
+.lista li{display:flex;align-items:center;gap:12px;padding:5px 10px;border-radius:6px;color:var(--tenue)}
+.lista li .e{width:22px;height:22px;border-radius:50%;border:2px solid var(--borde2);display:grid;place-items:center;flex:none}
+.lista li.act{color:var(--texto);background:var(--panel2);font-weight:600}
+.lista li.act .e{border-color:var(--brasa);border-top-color:transparent;animation:gira 1s linear infinite}
+.lista li.hecho{color:var(--texto)} .lista li.hecho .e{border-color:var(--bien);background:var(--bien)}
+.lista li.mal{color:var(--rojo)} .lista li.mal .e{border-color:var(--rojo);background:var(--rojo)}
+.lista li .sub{margin-left:auto;font-size:12px;font-weight:400;color:var(--acero)}
+@keyframes gira{to{transform:rotate(360deg)}}
+.detalle{margin-top:8px;font:11.5px/16px var(--mono);color:#93a9b0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;height:16px}
+details{margin-top:8px} summary{cursor:pointer;color:var(--tenue);font-size:12.5px;width:max-content} summary:hover{color:var(--texto)}
+.registro{margin-top:8px;max-height:120px;overflow:auto;background:var(--hundido);border:1px solid var(--borde);border-radius:6px;padding:8px 10px;font:11.5px/1.5 var(--mono);color:var(--acero);user-select:text;-webkit-user-select:text;white-space:pre-wrap;overflow-wrap:anywhere}
+.registro .ok{color:var(--bien)} .registro .aviso{color:var(--cobre2)} .registro .error{color:var(--rojo)}
+/* Listo / error */
+.grande{display:flex;align-items:center;gap:16px;margin-bottom:14px}
+.grande .sello{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;flex:none;background:var(--bien);border:4px solid #1d5a50}
+.grande .sello.mal{background:var(--rojo);border-color:#7a3a2c}
+ol.siguiente{margin:0;padding-left:0;list-style:none;counter-reset:n;display:grid;gap:9px}
+ol.siguiente li{counter-increment:n;display:flex;gap:11px;align-items:flex-start;overflow-wrap:anywhere}
+ol.siguiente li::before{content:counter(n);flex:none;width:22px;height:22px;border-radius:50%;background:var(--cobre2);color:var(--tinta);font-size:12px;font-weight:700;display:grid;place-items:center}
+.arg{display:flex;gap:8px;margin:12px 0 0}
+.avisos{margin-top:10px;display:grid;gap:6px}
+.avisos div{background:#33260f;border:1px solid #7a5324;color:#f7d9b3;border-radius:6px;padding:8px 12px;font-size:12.5px;overflow-wrap:anywhere}
+.ruta{margin-top:10px;font:11.5px var(--mono);color:var(--tenue);word-break:break-all;user-select:text;-webkit-user-select:text}
+.errtxt{background:var(--hundido);border:1px solid #8a4a3c;border-radius:6px;padding:10px 12px;font:12px/1.5 var(--mono);color:#ffc4b5;max-height:110px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere;user-select:text;-webkit-user-select:text}
+.botones{display:flex;gap:8px;margin-top:12px}
+/* Pie */
+footer{flex:none;display:flex;align-items:center;gap:10px;padding:12px 28px;background:var(--hundido);border-top:1px solid var(--borde)}
+footer .izq{flex:1;display:flex;gap:16px;align-items:center;color:var(--tenue);font-size:12px}
+button{font:600 14px "Segoe UI Variable Text","Segoe UI",sans-serif;border-radius:6px;padding:9px 20px;cursor:pointer;border:1px solid var(--borde2);background:var(--panel2);color:var(--texto);transition:background .12s}
+button:hover{background:#205060}
+button.prim{border-color:var(--brasa);color:var(--tinta);background:var(--brasa)}
+button.prim:hover{background:#ff9447}
+button:disabled,button:disabled:hover{border-color:var(--borde);background:var(--panel);color:#8fa5ac;cursor:default}
+button.chico{padding:7px 14px;font-size:12.5px}
+button.discreto{padding:0;border:0;background:none;color:var(--tenue);font-weight:400;font-size:12px;text-decoration:underline;text-underline-offset:3px}
+button.discreto:hover{color:var(--rojo);background:none}
+.oculto{display:none!important}
+/* Modal */
+.velo{position:fixed;inset:0;background:rgba(4,13,17,.8);display:none;align-items:center;justify-content:center;z-index:9}
+.velo.vis{display:flex}
+.modal{width:480px;background:var(--panel2);border:1px solid var(--borde2);border-top:4px solid var(--cobre);border-radius:8px;padding:20px 22px;animation:entra .15s}
+.modal h3{margin:0 0 8px;font:600 19px/1.2 var(--titulos)}
+.modal p{margin:0 0 18px;color:var(--acero)}
+.modal .bot{display:flex;justify-content:flex-end;gap:8px}
+.cargando{display:inline-block;width:14px;height:14px;border:2px solid var(--borde2);border-top-color:var(--brasa);border-radius:50%;animation:gira 1s linear infinite;vertical-align:-2px;margin-right:4px}
+::-webkit-scrollbar{width:10px}::-webkit-scrollbar-thumb{background:var(--borde2);border-radius:9px;border:2px solid var(--fondo)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <img class="arte" src="{{CABECERA}}" alt="">
+    <div class="marca">
+      <img src="{{LOGO}}" alt="">
+      <div>
+        <h1>Neo<span>Create</span></h1>
+        <div class="sub">Instalador del modpack · <b id="cabVersion">buscando la versión…</b></div>
+      </div>
+    </div>
+  </header>
+  <nav id="pasos"></nav>
+  <main>
+    <!-- 1. Bienvenida -->
+    <section id="s-bienvenida">
+      <h2>¡Bienvenido a NeoCreate!</h2>
+      <p class="lead">Este asistente deja listo NeoCreate en tu launcher de Minecraft en un par de minutos.</p>
+      <div class="fila">
+        <div class="tarjeta" style="flex:1.4">
+          <ul class="puntos">
+            <li><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#1d5a50"/><path d="M5.5 10.5l3 3 6-7" stroke="#6fcfb0" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><div><b>Instala NeoForge</b> (el cargador de mods) si hace falta, con su propio Java si no tienes uno.</div></li>
+            <li><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#1d5a50"/><path d="M5.5 10.5l3 3 6-7" stroke="#6fcfb0" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><div><b>Crea un solo perfil «NeoCreate»</b> con su icono, su carpeta aparte y la memoria adecuada.</div></li>
+            <li><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#1d5a50"/><path d="M5.5 10.5l3 3 6-7" stroke="#6fcfb0" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><div><b>Los mods se bajan al darle Jugar</b> (la primera vez tarda unos minutos) y se actualizan solos cada vez que abras el juego.</div></li>
+            <li><svg width="20" height="20" viewBox="0 0 20 20"><circle cx="10" cy="10" r="9" fill="#1d5a50"/><path d="M5.5 10.5l3 3 6-7" stroke="#6fcfb0" stroke-width="2.2" fill="none" stroke-linecap="round"/></svg><div><b>No toca tus otros perfiles ni mundos</b>, y respalda la configuración del launcher antes de cambiarla.</div></li>
+          </ul>
+        </div>
+        <div class="tarjeta lateral">
+          <div class="etq">Versión que se instalará</div>
+          <div id="estadoCliente" class="versiones" role="status"></div>
+          <div class="etq" style="margin-top:4px">Tu equipo</div>
+          <div id="estadoEquipo" class="chip"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Launcher -->
+    <section id="s-launcher">
+      <h2>¿Con qué launcher vas a jugar?</h2>
+      <p class="lead">Elige uno de los que encontramos en este equipo.</p>
+      <div class="launchers" id="launchers" role="radiogroup" aria-label="Launcher"></div>
+      <div class="otraCarpeta" id="otraCarpeta">
+        <input type="text" id="carpeta" aria-label="Carpeta de la instancia" placeholder="Carpeta de la instancia (donde está o irá la carpeta mods)">
+        <button class="chico" onclick="examinar()">Examinar…</button>
+      </div>
+    </section>
+
+    <!-- 3. Opciones -->
+    <section id="s-opciones">
+      <h2>Opciones</h2>
+      <p class="lead" id="opcLead">Lo sugerido funciona bien para casi todos.</p>
+      <div class="tarjeta" id="bloqueRam">
+        <div class="rotulo">Memoria para el juego <span class="etq" id="ramSug"></span></div>
+        <div class="ram">
+          <div class="num"><span id="ramNum">6</span><small>GB</small></div>
+          <input type="range" id="ram" aria-label="Memoria para el juego en GB" min="4" max="12" step="1" oninput="pintarRam()">
+        </div>
+        <div class="escalaRam"><span id="ramMin">4 GB</span><span id="ramMax"></span></div>
+        <div class="nota" id="ramNota"></div>
+      </div>
+      <div class="tarjeta" style="margin-top:10px">
+        <div class="rotulo">Qué va a pasar</div>
+        <ul class="puntos" id="resumen"></ul>
+      </div>
+    </section>
+
+    <!-- 4. Instalando -->
+    <section id="s-instalando">
+      <h2 id="instTitulo">Instalando…</h2>
+      <p class="lead">No cierres esta ventana. Si un paso tarda, es normal: NeoForge prepara Minecraft una sola vez.</p>
+      <div class="barra" id="tubo" role="progressbar" aria-label="Avance" aria-valuemin="0" aria-valuemax="100"><div id="barra"></div></div>
+      <div class="pct"><span id="pasoTxt" role="status">Preparando…</span><b id="pctTxt">0%</b></div>
+      <ul class="lista" id="lista"></ul>
+      <div class="detalle" id="detalle"></div>
+      <details><summary>Ver detalles</summary><div class="registro" id="registro"></div></details>
+    </section>
+
+    <!-- 5. Listo -->
+    <section id="s-listo">
+      <div class="grande">
+        <div class="sello"><svg width="30" height="30" viewBox="0 0 20 20"><path d="M4.5 10.5l3.5 3.5 7.5-8" stroke="#06231d" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+        <div><h2 id="listoTitulo">¡Listo para jugar!</h2><div style="color:var(--tenue)" id="listoSub"></div></div>
+      </div>
+      <div class="tarjeta">
+        <div class="rotulo">Qué sigue</div>
+        <ol class="siguiente" id="siguiente"></ol>
+        <div class="arg oculto" id="argBloque"><input type="text" id="argTxt" readonly><button class="chico" onclick="copiar(el('argTxt').value,this)">Copiar</button></div>
+      </div>
+      <div class="avisos" id="avisos"></div>
+      <div class="ruta" id="listoLog"></div>
+    </section>
+
+    <!-- Error -->
+    <section id="s-error">
+      <div class="grande">
+        <div class="sello mal"><svg width="28" height="28" viewBox="0 0 20 20"><path d="M10 4.5v7M10 15v.5" stroke="#2a0d06" stroke-width="2.8" fill="none" stroke-linecap="round"/></svg></div>
+        <div><h2 id="errTitulo">Algo no salió bien</h2><div style="color:var(--tenue)" id="errAyuda">No se cambió nada que no se pueda deshacer. Puedes reintentar.</div></div>
+      </div>
+      <div class="errtxt" id="errTxt" role="alert"></div>
+      <div class="botones">
+        <button class="chico" onclick="copiarDetalles(this)">Copiar detalles</button>
+        <button class="chico" onclick="nc_carpeta(estado.log)" id="btnLog">Abrir carpeta del registro</button>
+      </div>
+      <div class="ruta" id="errLog"></div>
+      <div class="nota">Si no se arregla, manda los detalles copiados a José Luis por el grupo.</div>
+    </section>
+  </main>
+  <footer>
+    <div class="izq"><button class="discreto" id="lnkDes" onclick="pedirDesinstalar()">Desinstalar</button><span id="pieVer"></span></div>
+    <button id="btnAtras" onclick="atras()">Atrás</button>
+    <button id="btnSig" class="prim" onclick="siguiente()">Empezar</button>
+  </footer>
+</div>
+
+<div class="velo" id="velo"><div class="modal" role="dialog" aria-modal="true" aria-labelledby="modTitulo">
+  <h3 id="modTitulo"></h3><p id="modTxt"></p>
+  <div class="bot"><button id="modNo">Cancelar</button><button class="prim" id="modSi">Continuar</button></div>
+</div></div>
+
+<script>
+const el = id => document.getElementById(id);
+const ICONOS = {
+  oficial:`<svg class="ico" viewBox="0 0 64 64"><path d="M32 6 56 19v26L32 58 8 45V19z" fill="#3a4148" stroke="#101316" stroke-width="2" stroke-linejoin="round"/><path d="M32 6 56 19 32 32 8 19z" fill="#6b7680"/><path d="M8 19 32 32v26L8 45z" fill="#4b545c"/><path d="M27 37v14l11-7z" fill="#6fcfb0" stroke="#12463a" stroke-width="1.5" stroke-linejoin="round" transform="translate(-9 -2)"/><path d="M32 32v26" stroke="#101316" stroke-width="2"/><path d="M20 13l24 13" stroke="#eba566" stroke-width="3"/></svg>`,
+  prism:`<svg class="ico" viewBox="0 0 64 64"><path d="M32 5 59 54H5z" fill="#2b3a4a" stroke="#0f151b" stroke-width="2" stroke-linejoin="round"/><path d="M32 5 45 54H19z" fill="#5f8fc2"/><path d="M32 5 19 54H5z" fill="#3d6a99"/><path d="M32 5 59 54H45z" fill="#82b4e6"/><path d="M2 34h14M48 26l14-6M48 32l14 2M48 38l14 9" stroke-width="3" stroke-linecap="round" stroke="#6fcfb0"/><path d="M48 32l14 2" stroke="#f3c79a" stroke-width="3" stroke-linecap="round"/><path d="M48 38l14 9" stroke="#d07f3c" stroke-width="3" stroke-linecap="round"/></svg>`,
+  curseforge:`<svg class="ico" viewBox="0 0 64 64"><path d="M10 22 32 12l22 10v24L32 56 10 46z" fill="#8a5a2b" stroke="#2a1a0a" stroke-width="2" stroke-linejoin="round"/><path d="M10 22l22 10 22-10-22-10z" fill="#c98a4b" stroke="#2a1a0a" stroke-width="2" stroke-linejoin="round"/><path d="M32 32v24" stroke="#2a1a0a" stroke-width="2"/><path d="M21 17l22 10v8" stroke="#f3c79a" stroke-width="4" fill="none"/><circle cx="47" cy="44" r="9" fill="#123b38" stroke="#6fcfb0" stroke-width="2"/><path d="M47 39v9m-4-4 4 4 4-4" stroke="#6fcfb0" stroke-width="2.4" fill="none" stroke-linecap="round" stroke-linejoin="round"/></svg>`,
+  otra:`<svg class="ico" viewBox="0 0 64 64"><path d="M6 16a4 4 0 0 1 4-4h14l6 6h24a4 4 0 0 1 4 4v28a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#b5651d" stroke="#2a1a0a" stroke-width="2"/><path d="M6 26h52v24a4 4 0 0 1-4 4H10a4 4 0 0 1-4-4z" fill="#f3c79a" stroke="#2a1a0a" stroke-width="2"/><circle cx="32" cy="40" r="8" fill="none" stroke="#6b3a0f" stroke-width="3" stroke-dasharray="4 2.3"/><circle cx="32" cy="40" r="3" fill="#ff7a1f"/></svg>`
+};
+const PASOS = ["Bienvenida","Launcher","Opciones","Instalación","Listo"];
+const estado = {pant:"bienvenida", ini:null, cliente:null, launcher:null, plan:[], idx:-1, frac:0, log:"", err:"", errDetalle:"", ocupado:false, modo:"instalar"};
+
+function pintarPasos(){
+  const n = {bienvenida:0, launcher:1, opciones:2, instalando:3, listo:4, error:3}[estado.pant];
+  el("pasos").innerHTML = PASOS.map((p,i)=>(i?`<div class="l ${i<=n?'hecho':''}"></div>`:"")+
+    `<div class="p ${i<n?'hecho':i==n?(estado.pant=="error"?'fallo':'act'):''}"><i>${i<n?'✓':i==n&&estado.pant=="error"?'!':i+1}</i>${p}</div>`).join("");
+}
+function ir(p){
+  estado.pant=p;
+  document.querySelectorAll("section").forEach(s=>s.classList.toggle("vis", s.id=="s-"+p));
+  pintarPasos();
+  const sig=el("btnSig"), at=el("btnAtras");
+  at.classList.toggle("oculto", !["launcher","opciones"].includes(p)); at.textContent="Atrás"; at.onclick=atras; at.classList.remove("prim");
+  sig.classList.add("prim"); sig.disabled=false; sig.classList.remove("oculto");
+  el("lnkDes").classList.toggle("oculto", p=="instalando");
+  if(p=="bienvenida"){ sig.textContent="Empezar"; sig.disabled=!estado.cliente; }
+  if(p=="launcher"){ sig.textContent="Siguiente"; validarLauncher(); }
+  if(p=="opciones"){ sig.textContent="Instalar"; prepararOpciones(); }
+  if(p=="instalando"){ sig.classList.add("oculto"); }
+  if(p=="listo"){ sig.textContent="Cerrar"; }
+  if(p=="error"){ sig.textContent= estado.cancelado ? "Volver a intentar" : "Reintentar"; }
+}
+function siguiente(){
+  const p=estado.pant;
+  if(p=="bienvenida") ir("launcher");
+  else if(p=="launcher") ir("opciones");
+  else if(p=="opciones") empezar();
+  else if(p=="listo") nc_cerrar();
+  else if(p=="error") { if(!estado.cliente){consultando(); nc_reintentar(); ir("bienvenida");} else ir("opciones"); }
+}
+function atras(){ if(estado.pant=="launcher") ir("bienvenida"); else if(estado.pant=="opciones") ir("launcher"); }
+
+function consultando(){ el("estadoCliente").innerHTML=`<div><span class="cargando"></span> Consultando GitHub…</div>`; el("cabVersion").textContent="buscando la versión…"; }
+function pintarLaunchers(){
+  el("launchers").innerHTML = estado.ini.launchers.map(o=>`
+    <div class="lan ${o.detectado?'':'no'} ${estado.launcher==o.clave?'sel':''}" role="radio" aria-checked="${estado.launcher==o.clave}" aria-disabled="${!o.detectado}" tabindex="${o.detectado?0:-1}" onkeydown="if(event.key==' '||event.key=='Enter'){event.preventDefault();this.click()}" onclick="elegir('${o.clave}',${o.detectado})" title="${o.detectado?'':'No lo encontré en este equipo. Si lo tienes, ábrelo una vez, ciérralo y vuelve a abrir este instalador.'}">
+      <div class="marcaSel"><svg width="12" height="12" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke="#1c0e04" stroke-width="3" fill="none" stroke-linecap="round"/></svg></div>
+      ${ICONOS[o.clave]}<h3>${o.nombre}</h3><small>${o.detalle}</small>
+      <span class="est ${o.clave=="otra"?"manual":""}">${o.clave=="otra"?"Manual":o.detectado?"Encontrado":"No encontrado"}</span>
+    </div>`).join("");
+  el("otraCarpeta").classList.toggle("vis", estado.launcher=="otra");
+}
+function elegir(c,ok){ if(!ok) return; estado.launcher=c; pintarLaunchers(); validarLauncher(); if(c=="otra") el("carpeta").focus(); else document.querySelector(".lan.sel").focus(); }
+function validarLauncher(){ el("btnSig").disabled = !estado.launcher || (estado.launcher=="otra" && !el("carpeta").value.trim()); }
+async function examinar(){ const r = await nc_examinar(); if(r){ el("carpeta").value=r; validarLauncher(); } }
+
+function pintarRam(){
+  const r=el("ram"), v=+r.value, i=estado.ini;
+  el("ramNum").textContent=v;
+  r.style.setProperty("--pct", ((v-r.min)/(r.max-r.min||1)*100)+"%");
+  let n = v==i.sugerida ? "Sugerido para tu equipo." : v>i.sugerida ? "Más memoria no siempre es más rápido; deja libre para Windows y el navegador." : "Con menos memoria pueden aparecer tirones o cierres.";
+  if(i.ram && i.ram<8) n="Tu equipo tiene "+i.ram+" GB: NeoCreate pide 8 GB o más y puede ir lento. "+n;
+  el("ramNota").textContent=n; el("ramNota").classList.toggle("aviso", i.ram && i.ram<8 || v<i.sugerida);
+}
+function prepararOpciones(){
+  const i=estado.ini, r=el("ram"), conRam = ["oficial","prism"].includes(estado.launcher);
+  el("bloqueRam").classList.toggle("oculto", !conRam);
+  if(conRam && !r.dataset.listo){ r.min=4; r.max=Math.max(i.maxima,4); r.value=i.sugerida; r.dataset.listo=1;
+    el("ramMax").textContent=r.max+" GB"; el("ramSug").textContent="· sugerido: "+i.sugerida+" GB"; }
+  pintarRam();
+  const c=estado.cliente, L={
+    oficial:["Revisar o instalar NeoForge "+c.neoforge+" para Minecraft "+c.minecraft+" (y Java 21 si falta).","Crear el perfil «NeoCreate» con su icono y quitar el perfil «NeoForge» que agrega su instalador, para que solo veas uno.","Respaldar launcher_profiles.json antes de tocarlo. Cierra el launcher antes de seguir."],
+    prism:["Crear o actualizar la instancia «NeoCreate» en Prism (Minecraft "+c.minecraft+" + NeoForge "+c.neoforge+").","Prism bajará NeoForge por su cuenta al iniciar."],
+    curseforge:["Si ya importaste NeoCreate en CurseForge, ponerle la lanzadera.","Si no, crear en tu Escritorio un .zip para importarlo."],
+    otra:["Dejar la lanzadera en "+(el("carpeta").value||"la carpeta elegida")+".","Mostrarte el argumento de Java para pegar en tu launcher."]}[estado.launcher];
+  const chk=`<svg width="16" height="16" viewBox="0 0 20 20"><path d="M5 10.5l3.5 3.5 7-8" stroke="#6fcfb0" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
+  el("resumen").innerHTML=L.map(t=>`<li>${chk}<div>${esc(t)}</div></li>`).join("");
+}
+function esc(s){ return String(s).replace(/[&<>"]/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c])); }
+
+async function empezar(){
+  estado.modo="instalar"; reiniciarInstalacion("Instalando NeoCreate…");
+  const ok = await nc_instalar(estado.launcher, +el("ram").value || estado.ini.sugerida, el("carpeta").value.trim());
+  if(!ok){ estado.err="No pude empezar (¿ya hay una instalación en marcha?)."; mostrarError(); }
+}
+function reiniciarInstalacion(t){
+  estado.plan=[]; estado.idx=-1; estado.frac=0; el("registro").innerHTML=""; el("lista").innerHTML=""; el("detalle").textContent="";
+  el("instTitulo").textContent=t; el("pasoTxt").textContent="Preparando…"; actualizarBarra(); ir("instalando");
+}
+function actualizarBarra(fin){
+  const n=estado.plan.length||1; let p = fin?1 : Math.max(0,(estado.idx + estado.frac)/n);
+  p=Math.min(p,1); el("barra").style.width=(p*100).toFixed(1)+"%"; el("pctTxt").textContent=Math.floor(p*100)+"%"; el("tubo").setAttribute("aria-valuenow",Math.floor(p*100));
+}
+function pintarLista(mal){
+  el("lista").innerHTML=estado.plan.map((t,i)=>{
+    const c = i<estado.idx?"hecho": i==estado.idx?(mal?"mal":"act"):"";
+    const ic = c=="hecho"?`<svg width="12" height="12" viewBox="0 0 20 20"><path d="M4 10.5l4 4 8-9" stroke="#06231d" stroke-width="3.2" fill="none" stroke-linecap="round"/></svg>`: c=="mal"?"<b style='color:#2a0d06;font-size:12px'>!</b>":"";
+    const sub = i==estado.idx && !mal && estado.frac>0 ? `<span class="sub">${Math.round(estado.frac*100)}%</span>`:"";
+    return `<li class="${c}"><span class="e">${ic}</span>${esc(t)}${sub}</li>`}).join("");
+}
+
+// Eventos que manda el programa.
+function evento(tipo, d){
+  switch(tipo){
+  case "cliente":
+    if(d.error){ estado.cliente=null; el("estadoCliente").innerHTML=`<span class="chip mal">No pude consultar la versión</span>`; el("cabVersion").textContent="sin conexión";
+      estado.err=d.error; estado.errTitulo="No pude conectarme"; estado.cancelado=false; mostrarError(); return; }
+    estado.cliente=d;
+    el("estadoCliente").innerHTML=`<span class="chip">Pack <b>${esc(d.version)}</b></span> <span class="chip">Minecraft <b>${esc(d.minecraft)}</b></span> <span class="chip">NeoForge <b>${esc(d.neoforge)}</b></span>`;
+    el("cabVersion").textContent="pack "+d.version+" · Minecraft "+d.minecraft;
+    el("pieVer").textContent="Pack "+d.version;
+    if(estado.pant=="bienvenida") el("btnSig").disabled=false;
+    break;
+  case "plan": estado.plan=d; estado.idx=-1; pintarLista(); actualizarBarra(); break;
+  case "etapa": { const i=estado.plan.indexOf(d); if(i>=0){ estado.idx=i; estado.frac=0; } el("pasoTxt").textContent=d+"…"; pintarLista(); actualizarBarra(); break; }
+  case "progreso": estado.frac = d.total>0 ? Math.min(d.hecho/d.total,0.98) : estado.frac; pintarLista(); actualizarBarra(); break;
+  case "detalle": el("detalle").textContent=d; break;
+  case "linea": { const r=el("registro"); const div=document.createElement("div"); div.className=d.tipo; div.textContent=(d.tipo=="ok"?"✓ ":d.tipo=="aviso"?"! ":"")+d.texto; r.appendChild(div); r.scrollTop=r.scrollHeight;
+    if(d.tipo=="info"||d.tipo=="ok") el("detalle").textContent=d.texto; break; }
+  case "confirmar": modal("Cierra el launcher", d, "Ya lo cerré", ok=>nc_responder(ok)); break;
+  case "terminado": terminado(d); break;
+  }
+}
+function terminado(d){
+  const r=d.resultado||{}; estado.log=r.log||"";
+  if(d.error){ estado.err=d.error; estado.cancelado=d.cancelado; estado.errTitulo=d.cancelado?"Instalación cancelada":null; pintarLista(true); mostrarError(); return; }
+  estado.idx=estado.plan.length; pintarLista(); actualizarBarra(true);
+  if(estado.modo=="desinstalar"){
+    const habia=![...el("registro").children].some(x=>x.textContent.includes("No había"));
+    el("listoTitulo").textContent=habia?"Perfil quitado":"No había nada que quitar"; el("listoSub").textContent="NeoCreate ya no aparece en el launcher oficial.";
+    const lineas=[...el("registro").children].map(x=>x.textContent).filter(t=>t.startsWith("  ")||t.includes("\\")||t.includes("/"));
+    el("siguiente").innerHTML=["Tus mundos y otros perfiles quedaron igual.","Si quieres liberar espacio, puedes borrar a mano estas carpetas:"].concat(lineas.map(t=>t.trim())).map(t=>`<li>${esc(t)}</li>`).join("");
+    el("argBloque").classList.add("oculto");
+  } else {
+    el("listoTitulo").textContent = r.clave=="curseforge" && !(r.pasos||[]).some(p=>p.includes("Jugar")) ? "Paquete creado" : "¡Listo para jugar!";
+    el("listoSub").textContent="NeoCreate quedó configurado en "+(r.launcher||"tu launcher")+".";
+    el("siguiente").innerHTML=(r.pasos||[]).map(t=>`<li>${esc(t)}</li>`).join("");
+    el("argBloque").classList.toggle("oculto", !r.argumento); el("argTxt").value=r.argumento||"";
+  }
+  el("avisos").innerHTML=(r.avisos||[]).map(t=>`<div>⚠ ${esc(t)}</div>`).join("");
+  el("listoLog").textContent = estado.log ? "Registro: "+estado.log : "";
+  ir("listo");
+  const ab=estado.ini.abribles||[];
+  if(estado.modo=="instalar" && ab.includes(r.clave)){
+    const b=el("btnAtras"); b.classList.remove("oculto"); b.classList.add("prim"); b.textContent="Abrir launcher"; b.onclick=()=>{ nc_abrir(r.clave); };
+    el("btnSig").classList.remove("prim");
+  }
+}
+function mostrarError(){
+  const e=estado.err||"";
+  el("errTitulo").textContent = estado.errTitulo || "Algo no salió bien";
+  let ayuda="No se cambió nada que no se pueda deshacer. Puedes reintentar.";
+  if(/internet|dial|timeout|no such host|connection|respondió/i.test(e)) ayuda="Parece un problema de conexión. Revisa tu internet (o el antivirus/firewall) y reintenta.";
+  else if(/launcher_profiles|Abre el launcher/i.test(e)) ayuda="Abre el launcher oficial una vez, inicia sesión, ciérralo y vuelve a intentar.";
+  else if(/NeoForge/i.test(e)) ayuda="El instalador de NeoForge falló. Suele arreglarse reintentando; si no, manda los detalles.";
+  else if(/denegado|denied|permiso|being used|otro proceso/i.test(e)) ayuda="Windows no dejó escribir un archivo. Cierra el launcher y el juego y reintenta.";
+  else if(estado.cancelado) ayuda="No se instaló nada. Cuando quieras, vuelve a intentarlo.";
+  el("errAyuda").textContent=ayuda; el("errTxt").textContent=e;
+  el("errLog").textContent = estado.log ? "Registro: "+estado.log : "";
+  el("btnLog").classList.toggle("oculto", !estado.log);
+  ir("error");
+}
+function copiarDetalles(b){ copiar("NeoCreate instalador\n"+(estado.err||"")+"\n\n"+[...el("registro").children].map(x=>x.textContent).join("\n")+"\n\nRegistro: "+estado.log, b); }
+function copiar(t,b){
+  const ta=document.createElement("textarea"); ta.value=t; document.body.appendChild(ta); ta.select();
+  let ok=false; try{ ok=document.execCommand("copy"); }catch(e){}
+  ta.remove(); if(!ok && navigator.clipboard) navigator.clipboard.writeText(t);
+  if(b){ const o=b.textContent; b.textContent="¡Copiado!"; setTimeout(()=>b.textContent=o,1500); }
+}
+function modal(titulo, txt, si, cb, no="Cancelar"){
+  el("modTitulo").textContent=titulo; el("modTxt").textContent=txt; el("modSi").textContent=si; el("modNo").textContent=no;
+  el("velo").classList.add("vis"); el("modSi").focus();
+  el("modSi").onclick=()=>{ el("velo").classList.remove("vis"); cb(true); };
+  el("modNo").onclick=()=>{ el("velo").classList.remove("vis"); cb(false); };
+}
+function pedirDesinstalar(){
+  modal("¿Quitar NeoCreate del launcher?", "Se quita el perfil NeoCreate del launcher oficial (con respaldo). No se borran tus mundos ni otros perfiles; te diremos qué carpetas puedes borrar a mano.", "Quitar perfil", async ok=>{
+    if(!ok) return; estado.modo="desinstalar"; reiniciarInstalacion("Quitando el perfil…");
+    estado.plan=["Quitar el perfil"]; estado.idx=0; pintarLista();
+    if(!await nc_desinstalar()){ estado.err="Hay una tarea en marcha."; mostrarError(); }
+  });
+}
+
+async function arrancar(){
+  consultando(); el("carpeta").addEventListener("input", validarLauncher);
+  estado.ini = await nc_inicio();
+  const i=estado.ini;
+  el("estadoEquipo").innerHTML = i.ram ? `Memoria RAM <b>${i.ram} GB</b>` : "Memoria RAM: desconocida";
+  const det=i.launchers.find(o=>o.detectado && o.clave!="otra"); estado.launcher = det ? det.clave : null;
+  pintarLaunchers(); ir("bienvenida");
+}
+// Vista previa en un navegador normal (sin el programa): datos de ejemplo; #pantalla=launcher|opciones|instalando|listo|error
+if(typeof nc_inicio==="undefined"){
+  const demo = new URLSearchParams(location.hash.slice(1));
+  window.nc_inicio=async()=>{ setTimeout(()=>{ evento("cliente",{version:"1.0.0",minecraft:"1.21.1",neoforge:"21.1.269"}); const p=demo.get("pantalla"); if(p) verDemo(p); },50);
+    return {ram:16,sugerida:8,maxima:14,launchers:[{clave:"oficial",nombre:"Launcher oficial",detalle:"Minecraft Launcher de Mojang/Microsoft",detectado:true},{clave:"prism",nombre:"Prism Launcher",detalle:"Crea una instancia NeoCreate",detectado:true},{clave:"curseforge",nombre:"CurseForge",detalle:"App de CurseForge",detectado:false},{clave:"otra",nombre:"Otra carpeta",detalle:"Modrinth App, ATLauncher, SKLauncher...",detectado:true}],abribles:["oficial"]}; };
+  for(const f of ["nc_reintentar","nc_instalar","nc_desinstalar","nc_responder","nc_examinar","nc_abrir","nc_carpeta","nc_cerrar"]) window[f]=async()=>true;
+  window.verDemo=p=>{
+    if(p=="launcher"||p=="opciones") ir(p);
+    if(p=="instalando"||p=="listo"){ reiniciarInstalacion("Instalando NeoCreate…"); evento("plan",["Java 21","Minecraft base","NeoForge","Lanzadera de NeoCreate","Perfil en el launcher"]);
+      evento("etapa","Minecraft base"); evento("linea",{tipo:"ok",texto:"Pack 1.0.0 · Minecraft 1.21.1 · NeoForge 21.1.269"}); evento("linea",{tipo:"info",texto:"Java: C:/Users/ana/AppData/Roaming/.minecraft/runtime/java-runtime-delta/bin/java.exe"});
+      evento("etapa","NeoForge"); evento("progreso",{hecho:62,total:100}); evento("detalle","  Processor: net.neoforged.installertools:installertools:2.1.2 — DOWNLOAD_MOJMAPS"); }
+    if(p=="listo") terminado({resultado:{clave:"oficial",launcher:"el launcher oficial de Minecraft",pasos:["Abre el launcher oficial de Minecraft.","Arriba a la izquierda del botón JUGAR elige el perfil NeoCreate (el del engranaje).","Dale Jugar.","La primera vez baja todos los mods y puede tardar unos minutos; las siguientes, solo lo que cambie."],avisos:[],log:"C:\\Users\\ana\\AppData\\Roaming\\.neocreate\\neocreate-instalador.log"}});
+    if(p=="error"){ estado.log="C:\\Users\\ana\\AppData\\Roaming\\.neocreate\\neocreate-instalador.log"; estado.err="no pude bajar cliente.json (¿hay internet?): Get \"https://raw.githubusercontent.com/...\": dial tcp: lookup raw.githubusercontent.com: no such host"; mostrarError(); }
+    if(p=="confirmar") evento("confirmar","El launcher de Minecraft está abierto y reescribiría su configuración. Ciérralo por completo (también desde la bandeja junto al reloj).");
+  };
+}
+arrancar();
+</script>
+</body>
+</html>
