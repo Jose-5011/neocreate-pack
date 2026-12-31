@@ -19,7 +19,7 @@ const (
 
 // Dirección pública del servidor. ESTE es el único lugar que hay que cambiar cuando se conozca (p. ej. "host:puerto").
 // Es variable solo para que las pruebas cubran los dos casos.
-var servidorIP = direccionPendiente
+var servidorIP = "prime.zkingserver.vip"
 
 // servers.dat es NBT sin comprimir: {servers: [{name, ip, ...}, ...]}.
 // Este códec genérico lee y reescribe cualquier etiqueta tal cual, para no perder nada de la lista del jugador.

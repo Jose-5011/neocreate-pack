@@ -445,9 +445,9 @@ func curseforge(c *cliente) error {
 			return err
 		}
 		ok("Creé " + z)
-		info("Impórtalo en CurseForge (Mis modpacks > Importar) y vuelve a abrir este instalador.")
-		res.Launcher = "CurseForge"
-		res.Pasos = []string{"En CurseForge ve a Minecraft > Mis modpacks > Crear perfil personalizado > Importar.", "Elige " + z + ".", "Cuando termine de importar, vuelve a abrir este instalador para terminar."}
+		info("Impórtalo en CurseForge (Mis modpacks > Importar) y vuelve a este instalador: falta activar los mods.")
+		res.Launcher, res.Falta = "CurseForge", true
+		res.Pasos = []string{"En CurseForge ve a Minecraft > Mis modpacks > Crear perfil personalizado > Importar.", "Elige " + z + ".", "No le des Jugar todavía: abriría sin mods.", "Cierra CurseForge, vuelve a esta ventana y pulsa «Ya lo importé». Si la cerraste, abre otra vez el instalador y elige CurseForge."}
 		return nil
 	}
 	rep.plan(pasoLanzadera, pasoInstancia)
@@ -464,13 +464,16 @@ func curseforge(c *cliente) error {
 			aviso(av)
 		}
 		rep.etapa(pasoInstancia)
-		presente, err := parcharCF(filepath.Join(d, "minecraftinstance.json"), agente, time.Now())
+		presente, err := parcharCF(filepath.Join(d, "minecraftinstance.json"), agente, memoria(), time.Now())
 		if err != nil {
 			return err
 		}
 		if !presente {
 			aviso("Este minecraftinstance.json no traía la clave javaArgsOverride: la escribí, pero NO está verificado que tu CurseForge la lea.")
 			aviso("Si el juego no carga la lanzadera, abre la instancia > Opciones del perfil > Java y pega en argumentos: " + agente)
+		}
+		if err := ponerServidor(d); err != nil {
+			aviso("No pude agregar NeoCreate a la lista de servidores (agrégalo a mano: " + servidorIP + "): " + err.Error())
 		}
 		ok("Instancia parchada: " + d)
 	}

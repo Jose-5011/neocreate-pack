@@ -1,6 +1,6 @@
 # NeoCreate: pack de jugadores
 
-> **En pruebas.** Todavía faltan mods y la dirección del servidor. No lo instales aún. Ver `PENDIENTES.md`.
+> **En pruebas.** El pack está completo, pero falta confirmarlo dentro del juego.
 
 Pack del servidor **NeoCreate** (Minecraft 1.21.1 · NeoForge 21.1.269).
 Se actualiza solo: al darle **Jugar**, baja únicamente lo que cambió.
@@ -9,6 +9,7 @@ Se actualiza solo: al darle **Jugar**, baja únicamente lo que cambió.
 1. Descarga **NeoCreate-Instalador.exe** de *Releases* y ábrelo.
 2. Elige tu launcher: oficial, Prism, CurseForge u otra carpeta.
 3. Elige la memoria: 6 GB como mínimo, 8 GB recomendado.
+   En **CurseForge** son dos pasos: importa el .zip del Escritorio, cierra CurseForge y pulsa *Ya lo importé* en el instalador. Sin eso, el juego abre sin mods.
 4. Abre el perfil **NeoCreate** y dale Jugar. La primera vez tarda, porque baja todos los mods.
 
 Windows puede avisar "editor desconocido" porque el instalador no está firmado: *Más información → Ejecutar de todas formas*.
@@ -29,6 +30,5 @@ El pack incluye el conjunto **neocreate** para Keybind Atlas. No cambia tus tecl
 3. Corre `python3 tools/cliente-json.py` y sube los cambios.
 
 La versión de cada mod debe ser la misma que en el servidor. Los mods solo del servidor (spark, AI-Improvements, Create Track Map, Immersive Optimization) no van aquí.
-Ver `PENDIENTES.md` antes de publicar.
 
 Hecho a partir de [supercreate-pack](https://github.com/Jose-5011/supercreate-pack).

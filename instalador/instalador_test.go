@@ -5,6 +5,7 @@ import (
 	"bytes"
 	"encoding/base64"
 	"encoding/json"
+	"fmt"
 	"image/png"
 	"os"
 	"path/filepath"
@@ -182,12 +183,20 @@ func TestParcheCurseForge(t *testing.T) {
 	f := filepath.Join(t.TempDir(), "minecraftinstance.json")
 	os.WriteFile(f, []byte(`{"name":"NeoCreate","javaArgsOverride":null,"otro":{"x":1}}`), 0o644)
 	for i := 0; i < 2; i++ {
-		pres, err := parcharCF(f, "-javaagent:/j.jar", t0)
+		pres, err := parcharCF(f, "-javaagent:/j.jar", 8, t0)
 		if err != nil || !pres {
 			t.Fatal(pres, err)
 		}
 	}
 	m, _ := leerJSON(f)
+	if m["isMemoryOverride"] != true || fmt.Sprint(m["allocatedMemory"]) != "8192" {
+		t.Error("no subió la memoria", m)
+	}
+	os.WriteFile(f, []byte(`{"javaArgsOverride":null,"isMemoryOverride":true,"allocatedMemory":6000}`), 0o644)
+	parcharCF(f, "-javaagent:/j.jar", 8, t0)
+	if p, _ := leerJSON(f); fmt.Sprint(p["allocatedMemory"]) != "6000" {
+		t.Error("pisó la memoria elegida por el jugador", p)
+	}
 	if m["javaArgsOverride"] != "-javaagent:/j.jar" || m["name"] != "NeoCreate" || m["otro"] == nil {
 		t.Errorf("%v", m)
 	}
@@ -357,7 +366,7 @@ func TestPonerIniRobusto(t *testing.T) {
 func TestParcheCFClaveAusente(t *testing.T) {
 	f := filepath.Join(t.TempDir(), "minecraftinstance.json")
 	os.WriteFile(f, []byte(`{"name":"NeoCreate"}`), 0o644)
-	if pres, err := parcharCF(f, "-javaagent:/j.jar", t0); err != nil || pres {
+	if pres, err := parcharCF(f, "-javaagent:/j.jar", 8, t0); err != nil || pres {
 		t.Error(pres, err)
 	}
 	if m, _ := leerJSON(f); m["javaArgsOverride"] != "-javaagent:/j.jar" {
@@ -722,6 +731,9 @@ func TestConvivenciaConSuperCreate(t *testing.T) {
 	}
 	if m, _ := leerJSON(cf); !strings.Contains(m["javaArgsOverride"].(string), jarNombre) {
 		t.Error("no parchó la instancia NeoCreate")
+	}
+	if res.Falta || !existe(filepath.Join(dirCurseForge(), "NeoCreate", "servers.dat")) {
+		t.Error("la segunda pasada debe terminar y dejar el servidor en la lista")
 	}
 	revisar("parchar curseforge")
 

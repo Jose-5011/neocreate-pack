@@ -347,7 +347,8 @@ func zipCurseForge(destino, jar, mc, neoforge, version string) error {
 
 // Pone javaArgsOverride en minecraftinstance.json (campo de CurseForge App). Devuelve si la clave ya existía: si no, no está
 // verificado que esta versión de CurseForge la lea.
-func parcharCF(ruta, agente string, ahora time.Time) (clavePresente bool, err error) {
+// También sube la memoria (CurseForge deja 4 GB, poco para el pack), salvo que el jugador ya haya elegido la suya.
+func parcharCF(ruta, agente string, ramGB int, ahora time.Time) (clavePresente bool, err error) {
 	m, err := leerJSON(ruta)
 	if err != nil {
 		return false, err
@@ -357,6 +358,9 @@ func parcharCF(ruta, agente string, ahora time.Time) (clavePresente bool, err er
 	}
 	_, clavePresente = m["javaArgsOverride"]
 	m["javaArgsOverride"] = agente
+	if propia, _ := m["isMemoryOverride"].(bool); !propia && ramGB > 0 {
+		m["isMemoryOverride"], m["allocatedMemory"] = true, ramGB*1024
+	}
 	return clavePresente, guardarJSON(ruta, m)
 }
 

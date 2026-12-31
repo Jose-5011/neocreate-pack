@@ -1,0 +1,13 @@
+name = "taczpatch"
+filename = "taczpatch-1.0.1-neoforge-1.21.1.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "397b9205ec45fe04f4f8920921ef93fc6e32ba52"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10498262
+project-id = 1887033

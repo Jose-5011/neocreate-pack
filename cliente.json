@@ -1,10 +1,10 @@
 {
- "version": "1.0.0",
+ "version": "1.0.1",
  "minecraft": "1.21.1",
  "neoforge": "21.1.269",
  "servidor": {
   "nombre": "NeoCreate",
-  "ip": "POR-DEFINIR"
+  "ip": "prime.zkingserver.vip"
  },
  "nucleo": {
   "version": "1.0.0",
@@ -238,6 +238,12 @@
    "url": "https://cdn.modrinth.com/data/59EBKVqI/versions/IAyRzWB7/aeroconnectedfluidvessel-1.0.0.jar",
    "algo": "sha512",
    "hash": "c3e509644350e7028d5c6be057925f793cea5a16086d8896d21fc2fabe20a851286ee40dbf02503466fc5c8a17fb01b445e28f7dea006a22f6e8b1dd495b9ae7"
+  },
+  {
+   "path": "mods/createaeronauticscurios-neoforge-1.21.1-2.4.jar",
+   "url": "https://mediafilez.forgecdn.net/files/10353/413/createaeronauticscurios-neoforge-1.21.1-2.4.jar",
+   "algo": "sha1",
+   "hash": "c551a785e4d2d7a905fec490660c291fa2d62517"
   },
   {
    "path": "mods/sablemassview-1.0.0.jar",
@@ -1074,12 +1080,6 @@
    "hash": "d19676303b20a27deef1d76bc0f3cb8c28da27b6"
   },
   {
-   "path": "mods/tacz_c-1.0.2+neoforge.1.21.1.jar",
-   "url": "https://github.com/Jose-5011/neocreate-pack/releases/download/mods-v1.0.0/tacz_c-1.0.2%2Bneoforge.1.21.1.jar",
-   "algo": "sha256",
-   "hash": "8a73ff1df9fa3f7f84ba69b39753b0d42dbfc3aee3538e1d7e8c3e5459164b85"
-  },
-  {
    "path": "mods/tacz-jade-1.21.1-neoforge-1.0.0.jar",
    "url": "https://mediafilez.forgecdn.net/files/8703/158/tacz-jade-1.21.1-neoforge-1.0.0.jar",
    "algo": "sha1",
@@ -1090,6 +1090,18 @@
    "url": "https://mediafilez.forgecdn.net/files/8647/95/tacz-kill-feed-1.21.1-neoforge-1.0.0.jar",
    "algo": "sha1",
    "hash": "51ddca42e34c00d1d859d0a46c7b0392f190088e"
+  },
+  {
+   "path": "mods/WaT-Fifth-Gate-Neo.jar",
+   "url": "https://mediafilez.forgecdn.net/files/10386/858/WaT-Fifth-Gate-Neo.jar",
+   "algo": "sha1",
+   "hash": "bce2be4c44b46930ee7b1410c92e5052ce4b9ce6"
+  },
+  {
+   "path": "mods/taczpatch-1.0.1-neoforge-1.21.1.jar",
+   "url": "https://mediafilez.forgecdn.net/files/10498/262/taczpatch-1.0.1-neoforge-1.21.1.jar",
+   "algo": "sha1",
+   "hash": "397b9205ec45fe04f4f8920921ef93fc6e32ba52"
   },
   {
    "path": "mods/tailcraft-1.21.1-neoforge-1.4.jar",
@@ -1122,6 +1134,12 @@
    "hash": "2016eed89eac0eb0510d2190c3b0b80bf4346191"
   },
   {
+   "path": "mods/tacz_c-1.0.2+neoforge.1.21.1.jar",
+   "url": "https://mediafilez.forgecdn.net/files/8087/867/tacz_c-1.0.2%2Bneoforge.1.21.1.jar",
+   "algo": "sha1",
+   "hash": "3468c424e12c4357e1d9b46b2c1e7886fa10c08c"
+  },
+  {
    "path": "mods/tacz-neoforge-1.21.1-1.2.0-hotfix2.jar",
    "url": "https://cdn.modrinth.com/data/SzzJttH8/versions/ynVt8gti/tacz-neoforge-1.21.1-1.2.0-hotfix2.jar",
    "algo": "sha512",
@@ -1144,12 +1162,6 @@
    "url": "https://cdn.modrinth.com/data/emQ94xri/versions/9LiRnALb/VeggiesDelight-1.21.1-1.9.3.jar",
    "algo": "sha512",
    "hash": "bd108223b38236c7cae2a02601e52c98d4f655a45f4f3a8c2f5d298aaa0ed0debbb2639bb08e11c5f33a0ae27242a3d4ff0aab9820915e3dadb1ce06a2763960"
-  },
-  {
-   "path": "mods/WaT-Fifth-Gate-Neo.jar",
-   "url": "https://github.com/Jose-5011/neocreate-pack/releases/download/mods-v1.0.0/WaT-Fifth-Gate-Neo.jar",
-   "algo": "sha256",
-   "hash": "f3b0104fec92282f833fca80296aed912c7a79cd69b4f7a812dcf85d3e01ce03"
   },
   {
    "path": "mods/watut-neoforge-1.21.0-1.2.7.jar",

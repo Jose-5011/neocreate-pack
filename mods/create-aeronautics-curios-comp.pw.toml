@@ -1,0 +1,13 @@
+name = "Create Aeronautics Curios Comp"
+filename = "createaeronauticscurios-neoforge-1.21.1-2.4.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "c551a785e4d2d7a905fec490660c291fa2d62517"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10353413
+project-id = 1532334

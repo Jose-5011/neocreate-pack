@@ -321,7 +321,7 @@ function pintarRam(){
   el("ramNota").textContent=n; el("ramNota").classList.toggle("aviso", i.ram && i.ram<8 || v<i.sugerida);
 }
 function prepararOpciones(){
-  const i=estado.ini, r=el("ram"), conRam = ["oficial","prism"].includes(estado.launcher);
+  const i=estado.ini, r=el("ram"), conRam = ["oficial","prism","curseforge"].includes(estado.launcher);
   el("bloqueRam").classList.toggle("oculto", !conRam);
   if(conRam && !r.dataset.listo){ r.min=4; r.max=Math.max(i.maxima,4); r.value=i.sugerida; r.dataset.listo=1;
     el("ramMax").textContent=r.max+" GB"; el("ramSug").textContent="· sugerido: "+i.sugerida+" GB"; }
@@ -329,7 +329,7 @@ function prepararOpciones(){
   const c=estado.cliente, L={
     oficial:["Revisar o instalar NeoForge "+c.neoforge+" para Minecraft "+c.minecraft+" (y Java 21 si falta).","Crear el perfil «NeoCreate» con su icono y quitar el perfil «NeoForge» que agrega su instalador, para que solo veas uno.","Respaldar launcher_profiles.json antes de tocarlo. Cierra el launcher antes de seguir."],
     prism:["Crear o actualizar la instancia «NeoCreate» en Prism (Minecraft "+c.minecraft+" + NeoForge "+c.neoforge+").","Prism bajará NeoForge por su cuenta al iniciar."],
-    curseforge:["Si ya importaste NeoCreate en CurseForge, ponerle la lanzadera.","Si no, crear en tu Escritorio un .zip para importarlo."],
+    curseforge:["Son dos pasos. Primero, crear en tu Escritorio un .zip para importarlo en CurseForge.","Después de importarlo, volver aquí para activar los mods, la memoria y el servidor."],
     otra:["Dejar la lanzadera en "+(el("carpeta").value||"la carpeta elegida")+".","Mostrarte el argumento de Java para pegar en tu launcher."]}[estado.launcher];
   const chk=`<svg width="16" height="16" viewBox="0 0 20 20"><path d="M5 10.5l3.5 3.5 7-8" stroke="#6fcfb0" stroke-width="2.4" fill="none" stroke-linecap="round"/></svg>`;
   el("resumen").innerHTML=L.map(t=>`<li>${chk}<div>${esc(t)}</div></li>`).join("");
@@ -390,14 +390,19 @@ function terminado(d){
     el("siguiente").innerHTML=["Tus mundos y otros perfiles quedaron igual.","Si quieres liberar espacio, puedes borrar a mano estas carpetas:"].concat(lineas.map(t=>t.trim())).map(t=>`<li>${esc(t)}</li>`).join("");
     el("argBloque").classList.add("oculto");
   } else {
-    el("listoTitulo").textContent = r.clave=="curseforge" && !(r.pasos||[]).some(p=>p.includes("Jugar")) ? "Paquete creado" : "¡Listo para jugar!";
-    el("listoSub").textContent="NeoCreate quedó configurado en "+(r.launcher||"tu launcher")+".";
+    el("listoTitulo").textContent = r.falta ? "Falta un paso" : "¡Listo para jugar!";
+    el("listoSub").textContent = r.falta ? "Importa el paquete en CurseForge y vuelve aquí. Sin esto, el juego abre sin mods." : "NeoCreate quedó configurado en "+(r.launcher||"tu launcher")+".";
     el("siguiente").innerHTML=(r.pasos||[]).map(t=>`<li>${esc(t)}</li>`).join("");
     el("argBloque").classList.toggle("oculto", !r.argumento); el("argTxt").value=r.argumento||"";
   }
   el("avisos").innerHTML=(r.avisos||[]).map(t=>`<div>⚠ ${esc(t)}</div>`).join("");
   el("listoLog").textContent = estado.log ? "Registro: "+estado.log : "";
   ir("listo");
+  if(estado.modo=="instalar" && r.falta){
+    const b=el("btnAtras"); b.classList.remove("oculto"); b.classList.add("prim"); b.textContent="Ya lo importé"; b.onclick=empezar;
+    el("btnSig").classList.remove("prim");
+    return;
+  }
   const ab=estado.ini.abribles||[];
   if(estado.modo=="instalar" && ab.includes(r.clave)){
     const b=el("btnAtras"); b.classList.remove("oculto"); b.classList.add("prim"); b.textContent="Abrir launcher"; b.onclick=()=>{ nc_abrir(r.clave); };
@@ -459,6 +464,7 @@ if(typeof nc_inicio==="undefined"){
       evento("etapa","Minecraft base"); evento("linea",{tipo:"ok",texto:"Pack 1.0.0 · Minecraft 1.21.1 · NeoForge 21.1.269"}); evento("linea",{tipo:"info",texto:"Java: C:/Users/ana/AppData/Roaming/.minecraft/runtime/java-runtime-delta/bin/java.exe"});
       evento("etapa","NeoForge"); evento("progreso",{hecho:62,total:100}); evento("detalle","  Processor: net.neoforged.installertools:installertools:2.1.2 — DOWNLOAD_MOJMAPS"); }
     if(p=="listo") terminado({resultado:{clave:"oficial",launcher:"el launcher oficial de Minecraft",pasos:["Abre el launcher oficial de Minecraft.","Arriba a la izquierda del botón JUGAR elige el perfil NeoCreate (el del engranaje).","Dale Jugar.","La primera vez baja todos los mods y puede tardar unos minutos; las siguientes, solo lo que cambie."],avisos:[],log:"C:\\Users\\ana\\AppData\\Roaming\\.neocreate\\neocreate-instalador.log"}});
+    if(p=="falta"){ reiniciarInstalacion("Instalando NeoCreate…"); evento("plan",["Lanzadera de NeoCreate","Paquete para importar"]); terminado({resultado:{clave:"curseforge",falta:true,launcher:"CurseForge",pasos:["En CurseForge ve a Minecraft > Mis modpacks > Crear perfil personalizado > Importar.","Elige C:\\Users\\ana\\Desktop\\NeoCreate-CurseForge.zip.","No le des Jugar todavía: abriría sin mods.","Cierra CurseForge, vuelve a esta ventana y pulsa «Ya lo importé». Si la cerraste, abre otra vez el instalador y elige CurseForge."],avisos:[],log:""}}); }
     if(p=="error"){ estado.log="C:\\Users\\ana\\AppData\\Roaming\\.neocreate\\neocreate-instalador.log"; estado.err="no pude bajar cliente.json (¿hay internet?): Get \"https://raw.githubusercontent.com/...\": dial tcp: lookup raw.githubusercontent.com: no such host"; mostrarError(); }
     if(p=="confirmar") evento("confirmar","El launcher de Minecraft está abierto y reescribiría su configuración. Ciérralo por completo (también desde la bandeja junto al reloj).");
   };

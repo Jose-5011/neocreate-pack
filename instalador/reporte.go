@@ -28,6 +28,7 @@ type resultado struct {
 	Clave     string   `json:"clave"`
 	Argumento string   `json:"argumento,omitempty"` // "otra": argumento de Java a pegar
 	Pasos     []string `json:"pasos"`
+	Falta     bool     `json:"falta,omitempty"` // el jugador debe hacer algo y volver (importar en CurseForge)
 	Avisos    []string `json:"avisos"`
 	Log       string   `json:"log"`
 }

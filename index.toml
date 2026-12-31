@@ -191,6 +191,11 @@ hash = "1b8faf01f728f9057496f0dbec4222b8d174854caaf67a5c03ce5e75f8964e20"
 metafile = true
 
 [[files]]
+file = "mods/create-aeronautics-curios-comp.pw.toml"
+hash = "953a65fe02c789c04270d2c67153997484611939264f8547381eb349ce126cce"
+metafile = true
+
+[[files]]
 file = "mods/create-aeronautics-sable-mass-view.pw.toml"
 hash = "59932001f6c0995a745fed245acad8af12eefd4c212f26db6e17fe056da4daeb"
 metafile = true
@@ -886,11 +891,6 @@ hash = "35283d87c41a9c6be3e7be868cc7435a59bbcd29c185ec9e8085693cf023f120"
 metafile = true
 
 [[files]]
-file = "mods/tacz-c-1-0-2-neoforge-1-21-1.pw.toml"
-hash = "42b81bda6f9a55fa09450dd73f9a445dd6c9bc27f6e02ecccca1ea7edbf631ff"
-metafile = true
-
-[[files]]
 file = "mods/tacz-jade.pw.toml"
 hash = "3a86d61533872bbe2cbb8198aa8005181e62a6b24ca3ef6db9713234941cb730"
 metafile = true
@@ -898,6 +898,16 @@ metafile = true
 [[files]]
 file = "mods/tacz-kill-feed.pw.toml"
 hash = "4f5a71d3b5a207e01c3014a164fd29104ff76b66c056f2183feaf09cc7be663d"
+metafile = true
+
+[[files]]
+file = "mods/tacz-weapons-and-tactics.pw.toml"
+hash = "ac30db32dd655016a28d71f60324c95269111f3a13029c970c857a79a2c91a0a"
+metafile = true
+
+[[files]]
+file = "mods/taczpatch.pw.toml"
+hash = "a956f5444119493278df5ad69785bebd36340cf92c9d74e6dcd3625833ba931a"
 metafile = true
 
 [[files]]
@@ -926,6 +936,11 @@ hash = "b8d0cf3ae2de762dd2c6c6bd64e7537d7e0c0ee8edd86b17e45dc0f935d1e804"
 metafile = true
 
 [[files]]
+file = "mods/timeless-and-classics-zero-cr.pw.toml"
+hash = "ee9faf197d53749823b01bea342e45e8e0f1f6d3333aab1dc411c427738c092a"
+metafile = true
+
+[[files]]
 file = "mods/timeless-and-classics-zero.pw.toml"
 hash = "ffef989771989c1bbb96b20c26f32d2a388ed16269a8cec984c09151fe1e8229"
 metafile = true
@@ -943,11 +958,6 @@ metafile = true
 [[files]]
 file = "mods/veggies-delight.pw.toml"
 hash = "03787f92417875e7e43a959a9eb07c2c20edbddaa7cbda50205f2c388f8b8c81"
-metafile = true
-
-[[files]]
-file = "mods/wat-fifth-gate-neo.pw.toml"
-hash = "f21022924577896f89bf6e0267253c750b1636567ce9bf2fbc356d654065f725"
 metafile = true
 
 [[files]]

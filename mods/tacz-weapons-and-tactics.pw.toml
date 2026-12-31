@@ -1,0 +1,13 @@
+name = "TaCZ Weapons and Tactics"
+filename = "WaT-Fifth-Gate-Neo.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "bce2be4c44b46930ee7b1410c92e5052ce4b9ce6"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10386858
+project-id = 1411291
