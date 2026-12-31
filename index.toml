@@ -916,6 +916,11 @@ hash = "167e5e7579e0df1665be0ede62504780672e73570e498b6675e7b476207aa8f6"
 metafile = true
 
 [[files]]
+file = "mods/staaaaaaaaaaaack.pw.toml"
+hash = "aceaa82b89a94d4cbfbcdb614f6e2d08259afa4847c61f6e753493ffa695b6c8"
+metafile = true
+
+[[files]]
 file = "mods/supermartijn642s-core-lib.pw.toml"
 hash = "2a116c1b47f5c4122701176acf588bf4818b04640121da6f069ed0428e798029"
 metafile = true

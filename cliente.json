@@ -1,5 +1,5 @@
 {
- "version": "1.0.4",
+ "version": "1.0.5",
  "minecraft": "1.21.1",
  "neoforge": "21.1.269",
  "servidor": {
@@ -1113,6 +1113,12 @@
    "url": "https://cdn.modrinth.com/data/fJ183v3D/versions/tcD1DJlf/SSRD-2.1.3-1.21.1.jar",
    "algo": "sha512",
    "hash": "0409e0b555cb04a2a52e214743a88c772dd1291fabc99d07b03828cecec7b1f5b1d146d9538afba8af757290e79381163f347f37ac4aa550e8b30127ac3c2aa8"
+  },
+  {
+   "path": "mods/staaaaaaaaaaaack-neoforge-1.21.1-1.8.jar",
+   "url": "https://cdn.modrinth.com/data/myL7fuqp/versions/xzztNZML/staaaaaaaaaaaack-neoforge-1.21.1-1.8.jar",
+   "algo": "sha512",
+   "hash": "96fca068c1d9de54e84cfb25c3c99131db899a33b2a3af5ee7b1abedc69a970d02e223fd51e984829ab7ccd9936c109e86703507d1d6c7d5daa77010c10f6077"
   },
   {
    "path": "mods/supermartijn642corelib-1.1.30-neoforge-mc1.21.jar",
