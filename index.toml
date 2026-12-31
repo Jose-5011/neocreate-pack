@@ -56,6 +56,11 @@ hash = "21347d7f9c96cebacb7238dbef2670e2906a11572606016c8184e9485947dacc"
 metafile = true
 
 [[files]]
+file = "mods/arnes-de-tiro.pw.toml"
+hash = "82c5c95eb2b7ff131760457f4c1cf79b8f654f293fe4a9fce8bb8cf4e6a189ae"
+metafile = true
+
+[[files]]
 file = "mods/artifacts.pw.toml"
 hash = "416b7f130791397fb2ceb9e89ce3fd0e870f207c8e40b759c069cb58b7544314"
 metafile = true
@@ -81,6 +86,11 @@ hash = "f6f723c2d15da3b36a2c29408deb914f6c4bdbe4a20aa652f3f07642011fce8e"
 metafile = true
 
 [[files]]
+file = "mods/cambio-de-forma.pw.toml"
+hash = "ebb50622e211c731112f5c7287dec0d98246fe373aae0a7f3f11389d449420ea"
+metafile = true
+
+[[files]]
 file = "mods/carry-on-bug-fix.pw.toml"
 hash = "65daf101192f099a541f085e36a82454d2737dd7cf3a2dcb8dc7efc218f87324"
 metafile = true
@@ -98,6 +108,11 @@ metafile = true
 [[files]]
 file = "mods/cbc-aeronautics-missiles.pw.toml"
 hash = "3f75eae3a5d312f2619f00e8af596896ab68bcd07b10ad2792488b7d4d2d648d"
+metafile = true
+
+[[files]]
+file = "mods/chat-heads.pw.toml"
+hash = "28370cf38b10a3ab6855a8f96c6b82604d09030520c918582f5bcd656552804d"
 metafile = true
 
 [[files]]
@@ -421,6 +436,11 @@ hash = "abba7b636de8099fdbd0375a5b123786056a5222aa4e95dfb8ec4055cd80d4a2"
 metafile = true
 
 [[files]]
+file = "mods/dynamic-fps.pw.toml"
+hash = "8bc57beb0d3d0c34a2ac8c50d70490623dd350ce62d0ccde9a16a1b000a514b1"
+metafile = true
+
+[[files]]
 file = "mods/effortless-building-expanded.pw.toml"
 hash = "35dc72b3504e4fa5b2e9dc24cfabd6544fc113d60c6f1b136957cbfed04d830c"
 metafile = true
@@ -453,6 +473,11 @@ metafile = true
 [[files]]
 file = "mods/enhancementpets.pw.toml"
 hash = "952a1dac79ebf51ad35c52764b98f95b1f322430e4695cdb8a96b5cb88e26fbb"
+metafile = true
+
+[[files]]
+file = "mods/entityculling.pw.toml"
+hash = "1ab3015569c9134e2a24ea65416eaa90df056dc19a228b8e5885ee95e23673b5"
 metafile = true
 
 [[files]]
@@ -498,6 +523,11 @@ metafile = true
 [[files]]
 file = "mods/fism.pw.toml"
 hash = "db99460576be1f34bdb2dcface6a229eaf280e6246bf8fe121633801192f81df"
+metafile = true
+
+[[files]]
+file = "mods/fix-gpu-memory-leak.pw.toml"
+hash = "72471ae43e5e2d976d380ada3c2d7159e1004685c7200c80eaa8f0caac787cb2"
 metafile = true
 
 [[files]]
@@ -578,6 +608,11 @@ metafile = true
 [[files]]
 file = "mods/inventoryhudplus.pw.toml"
 hash = "c58dbb794410afa20b32a2973581517b66c26cb3a7e62c6ee9c774e50a46c886"
+metafile = true
+
+[[files]]
+file = "mods/irisshaders.pw.toml"
+hash = "bc0ed43619af3b5e453ccb36412d72aef8d066594946a927155d2fbd440e4b40"
 metafile = true
 
 [[files]]
@@ -686,6 +721,11 @@ hash = "6ec61f611afe0d26428631f3fc0339ed19ad48d90895b45156bbe936668ae283"
 metafile = true
 
 [[files]]
+file = "mods/mouse-tweaks.pw.toml"
+hash = "057044d2179d9e10b616ef8fa4cc870ad350842fc5c325ce0b3766160852cd13"
+metafile = true
+
+[[files]]
 file = "mods/necronomicon.pw.toml"
 hash = "f4e01222594116f7ebe3bd3908ae066550172eafb9a1ef383b277be569c38e45"
 metafile = true
@@ -726,6 +766,11 @@ hash = "c4b207b56cb63f8718f1663e5f9b6628541cddec70a25b7b43d04b61b39c6365"
 metafile = true
 
 [[files]]
+file = "mods/particle-core.pw.toml"
+hash = "8c29843ea8daff8f4e2db30292a690de72ca5cfb52732e5bd0ea76a365923da0"
+metafile = true
+
+[[files]]
 file = "mods/pasta-delight-a-farmers-delight-add-on.pw.toml"
 hash = "fa26ac85ccf0cfeed6262935c61dcd8e30e6338283d90960276b88400e2e230d"
 metafile = true
@@ -738,6 +783,11 @@ metafile = true
 [[files]]
 file = "mods/quantified-api.pw.toml"
 hash = "5ad792373c8be60dc409db61163844bdc58b1ffeb82571b3978f5a2a9edec99d"
+metafile = true
+
+[[files]]
+file = "mods/quick-skin.pw.toml"
+hash = "ae54afa37b8ad053d0b64a1c9770ff14f757a558f039e7209574fe54a78f1ef4"
 metafile = true
 
 [[files]]
@@ -816,8 +866,18 @@ hash = "8eae737eb20a0488e9b57b6a59f0681d142732bcb22fc896ad4e5ff924ec5683"
 metafile = true
 
 [[files]]
+file = "mods/skin-layers-3d.pw.toml"
+hash = "78ae9e9212f365acb872f749fb4c08897f5a577bf3fe00f6c82fb92d8e79af48"
+metafile = true
+
+[[files]]
 file = "mods/smoothchunk-mod.pw.toml"
 hash = "2c01133ec6ecf7eb9db0768e5b22486cc001a8a9905a6166f3ddc1ef42020da1"
+metafile = true
+
+[[files]]
+file = "mods/sodium.pw.toml"
+hash = "b78cef9ff647d522afd2ded8a0fd0f5538a93c7b7f9ac3c6f2fea0c2380f219d"
 metafile = true
 
 [[files]]
@@ -948,4 +1008,14 @@ metafile = true
 [[files]]
 file = "mods/what-are-they-up-to.pw.toml"
 hash = "9ce52d07c0c3d146a2a44f8bc187138ce7a5558a4e3ab540c86234702b6de274"
+metafile = true
+
+[[files]]
+file = "mods/xaeros-minimap.pw.toml"
+hash = "5604013bfdf61b3554756f274e2b055d9d1783594d4a342c0daa710b4b777afd"
+metafile = true
+
+[[files]]
+file = "mods/xaeros-world-map.pw.toml"
+hash = "ea108934fe2cc5e7d58763ca5949459052ce368a153822eec42d53273f93a58e"
 metafile = true
