@@ -1,8 +1,8 @@
 name = "Aviso de NeoCreate"
-filename = "neocreate-aviso-1.0.0.jar"
+filename = "neocreate-aviso-1.1.0.jar"
 side = "client"
 
 [download]
-url = "https://github.com/Jose-5011/neocreate-pack/releases/download/mods-v1.0.0/neocreate-aviso-1.0.0.jar"
+url = "https://github.com/Jose-5011/neocreate-pack/releases/download/mods-v1.0.0/neocreate-aviso-1.1.0.jar"
 hash-format = "sha256"
-hash = "759ec5a53953fcde2e4c8d0e70ed71b420d5d8c4c95785bd5089478ae26f6218"
+hash = "9c87907a3ccaa61ac90fa437fe8c39a3cb153073b686ef46dd6e8c9e21497ecb"

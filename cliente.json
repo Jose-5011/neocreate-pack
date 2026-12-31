@@ -1,5 +1,5 @@
 {
- "version": "1.0.6",
+ "version": "1.0.7",
  "minecraft": "1.21.1",
  "neoforge": "21.1.269",
  "servidor": {
@@ -341,12 +341,6 @@
    "hash": "a45688d4b94800c0627bcc895ec61f7eef9cdb1e78c6b946d703ed8d50164742ac9e06de4d05e51c8ce61c0b0ab20bb3205dc8230f27993335e6cde212000ab2"
   },
   {
-   "path": "mods/createemi-1.21.1-1.0.1.jar",
-   "url": "https://mediafilez.forgecdn.net/files/10172/587/createemi-1.21.1-1.0.1.jar",
-   "algo": "sha1",
-   "hash": "1188b2a90504412b974b17d498547d20f756a646"
-  },
-  {
    "path": "mods/Create-Encased-1.21.1-1.10.1-fix1.jar",
    "url": "https://cdn.modrinth.com/data/hSSqdyU1/versions/tFR79nyG/Create%20Encased-1.21.1-1.10.1-fix1.jar",
    "algo": "sha512",
@@ -555,18 +549,6 @@
    "url": "https://cdn.modrinth.com/data/DYtfQEYj/versions/SbiENHbF/effortlessbuilding-4.4%2B1.21.1.jar",
    "algo": "sha512",
    "hash": "9a4ebc007b77c0b58f828fc38f3f1e879bc8ab208eec9b1d1b762f3b613ce48b6f29223e85596b0bee11c48bda4fc5f90a908a4eb3322453e5028644331699ba"
-  },
-  {
-   "path": "mods/emi_create_schematics-1.1.1.jar",
-   "url": "https://cdn.modrinth.com/data/5bgqgixq/versions/hGVRaiQ5/emi_create_schematics-1.1.1.jar",
-   "algo": "sha512",
-   "hash": "bc71e6bfbd8ffe5bad9038302dcc155df5fe256011cc1ec5a24d77015ec84ebe46cd29d436ff2227eb94dfc04dc28eba358aa50ab825cff5a5641c9c6969f0f2"
-  },
-  {
-   "path": "mods/emi-1.1.24+1.21.1+neoforge.jar",
-   "url": "https://cdn.modrinth.com/data/fRiHVvU7/versions/5sIPA1To/emi-1.1.24%2B1.21.1%2Bneoforge.jar",
-   "algo": "sha512",
-   "hash": "f4c45ed686fe617311d6debadcb6ace5963e66f8cfe0cfed398231f081f87407070efc7a73c8b695d158f1d87a97180737b9107a46771e77df2bc9a7dc715ebd"
   },
   {
    "path": "mods/emotecraft-for-MC1.21.1-2.4.12-neoforge.jar",
@@ -893,10 +875,10 @@
    "hash": "fc564e55e8cc2050261db9540afbdbab9ebf6559c1c5cae58ab4a3d4d1b7f1b0842459e5ea1bc780e03fed620a0a2af6bbe1eace037d6a1411ae853dc5e77dae"
   },
   {
-   "path": "mods/neocreate-aviso-1.0.0.jar",
-   "url": "https://github.com/Jose-5011/neocreate-pack/releases/download/mods-v1.0.0/neocreate-aviso-1.0.0.jar",
+   "path": "mods/neocreate-aviso-1.1.0.jar",
+   "url": "https://github.com/Jose-5011/neocreate-pack/releases/download/mods-v1.0.0/neocreate-aviso-1.1.0.jar",
    "algo": "sha256",
-   "hash": "759ec5a53953fcde2e4c8d0e70ed71b420d5d8c4c95785bd5089478ae26f6218"
+   "hash": "9c87907a3ccaa61ac90fa437fe8c39a3cb153073b686ef46dd6e8c9e21497ecb"
   },
   {
    "path": "mods/nydelight-1.21.1-2.0.3.jar",

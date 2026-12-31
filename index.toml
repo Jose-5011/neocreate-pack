@@ -271,11 +271,6 @@ hash = "7c89ecb61f0ecb57bea18d6f2b91da824283cf748f707c188182844f3b0489e2"
 metafile = true
 
 [[files]]
-file = "mods/create-emi.pw.toml"
-hash = "71ac41fa0a41e314ebadf5d2a7b9f94f4d2433fef7d7aec5d5c828b656db0c20"
-metafile = true
-
-[[files]]
 file = "mods/create-encased.pw.toml"
 hash = "8f24e5c77cb1e5d1bf270b9dc9e3717dadfda0c10d2cc579ea6c219ef19f4e63"
 metafile = true
@@ -448,16 +443,6 @@ metafile = true
 [[files]]
 file = "mods/effortless-building.pw.toml"
 hash = "8d8f09f73a02ee4bc29afe32f8429af75ab9e577d0b7a573b5a78b1d49664b84"
-metafile = true
-
-[[files]]
-file = "mods/emi-create-schematics.pw.toml"
-hash = "a2b8907439a9a4a0c74758d4c0d557d2b34ab2285a138676f27de2c723e43852"
-metafile = true
-
-[[files]]
-file = "mods/emi.pw.toml"
-hash = "67bb77eae0b644960be3b1074178ceb5d54facbb42f326981b9d94625238a54a"
 metafile = true
 
 [[files]]
@@ -732,7 +717,7 @@ metafile = true
 
 [[files]]
 file = "mods/neocreate-aviso.pw.toml"
-hash = "29e691a3108877dbc887ab89b0b873fe7902530b1145d1d0e9c2c59a63a28264"
+hash = "a8df017e27a797a4e0844ffa1eaabe5147490e4f174f194d376c668ef74cc911"
 metafile = true
 
 [[files]]
