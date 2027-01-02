@@ -112,6 +112,9 @@ rm -f $G8/mods/b.jar
 out=$(correr $G8)
 chk "el juego arrancó y repuso b.jar" '[[ $out == *"JUEGO ARRANCÓ"* ]] && [ -f $G8/mods/b.jar ]'
 chk "el log registra que no pudo quitar c.jar" 'log $G8 | grep -q "no pude quitar mods/c.jar"'
+rm -f $G8/mods/c.jar/dentro   # se "desbloquea": la próxima vez sí debe quitarlo
+out=$(correr $G8)
+chk "c.jar no se olvida: se quita al volver a abrir" '[ ! -e $G8/mods/c.jar ] && [ -f $G8/mods/a.jar ] && log $G8 | grep -q "Repaso: todo bien"'
 G8b=$T/g8b; mkdir -p $G8b/mods/a.jar; echo x > $G8b/mods/a.jar/dentro   # a.jar del pack no se puede reemplazar
 manifiesto $T/cliente.json a b
 out=$(correr $G8b)
@@ -261,6 +264,35 @@ chk "el estado de SuperCreate no cambia" 'cmp -s $T/super.json $G17/.supercreate
 G17b=$T/g17b; mkdir -p $G17b/mods $G17b/.neocreate; touch $G17b/.neocreate/perfil-neocreate; echo x > $G17b/mods/otro.jar
 echo '{"version":' > $G17b/.supercreate-actualizador.json; out=$(correr $G17b)
 chk "estado de SuperCreate ilegible: no aparta nada, instala y arranca" '[ -f $G17b/mods/otro.jar ] && [ -f $G17b/mods/a.jar ] && [[ $out == *"JUEGO ARRANCÓ"* ]]'
+
+echo "== Caso 18: un tropiezo pasajero del servidor de descargas se reintenta"
+cat > $T/tropieza.py <<'P'
+import http.server, sys
+n = 0
+class H(http.server.BaseHTTPRequestHandler):
+    def do_GET(self):
+        global n; n += 1
+        self.send_response(500 if n <= int(sys.argv[3]) else 200); self.end_headers()
+        if n > int(sys.argv[3]): self.wfile.write(open(sys.argv[2], "rb").read())
+    def log_message(self, *a): pass
+http.server.ThreadingHTTPServer(("127.0.0.1", int(sys.argv[1])), H).serve_forever()
+P
+"$PY" $T/tropieza.py 18766 $T/web/a.jar 2 & SP=$!
+sleep 1
+NUC=1; manifiesto $T/cliente.json a
+sed -i "s#$U/web/a.jar#http://127.0.0.1:18766/a.jar#" $T/cliente.json
+G18=$T/g18; out=$(correr $G18); kill $SP 2>/dev/null
+chk "dos errores 500 y a la tercera queda instalado" '[ -f $G18/mods/a.jar ] && [ $(log $G18 | grep -c "intento .* HTTP 500") = 2 ] && log $G18 | grep -q "1 nuevos, 0 quitados, 0 fallos"'
+
+echo "== Caso 19: el repaso final corrige lo que falló en la primera pasada"
+"$PY" $T/tropieza.py 18767 $T/web/a.jar 3 & SP=$!
+sleep 1
+NUC=1; manifiesto $T/cliente.json a b
+sed -i "s#$U/web/a.jar#http://127.0.0.1:18767/a.jar#" $T/cliente.json
+G19=$T/g19; out=$(correr $G19); kill $SP 2>/dev/null
+chk "falló sus 3 intentos y el repaso lo instaló" 'log $G19 | grep -q "FALLÓ mods/a.jar" && log $G19 | grep -q "Repaso: 1 archivo(s) mal" && log $G19 | grep -q "Repaso: todo bien" && [ "$(h $G19/mods/a.jar)" = "$(h $T/web/a.jar)" ] && log $G19 | grep -q "2 nuevos, 0 quitados, 0 fallos"'
+out=$(correr $G19)
+chk "sin cambios no repasa de más" '[ $(log $G19 | grep -c "Repaso: todo bien") = 1 ]'
 
 echo "== Extra: soloRevisar cuenta sin bajar"
 manifiesto $T/cliente.json a b

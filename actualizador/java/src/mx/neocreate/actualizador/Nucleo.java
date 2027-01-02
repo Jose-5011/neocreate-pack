@@ -91,6 +91,56 @@ public final class Nucleo {
         Set<String> apagados = new HashSet<>();
         try { for (String l : Files.readAllLines(dir.resolve(APAGADOS))) if (!l.isBlank()) apagados.add(l.strip()); } catch (IOException sinArchivo) { }
 
+        List<Map<String, String>> pendientes = comparar(dir, quiero, iniciales, apagados);
+
+        Set<String> deSuper = registradosPorSuper(dir);
+        int quitados = 0;
+        List<String> sobran = new ArrayList<>(); // ya no están en el pack pero no se dejaron borrar
+        if (viejos != null) { // quitar solo lo que nosotros instalamos y ya no está en el pack
+            for (String p : viejos) {
+                if (quiero.containsKey(p) || !RUTA.matcher(p).matches()) continue;
+                if (deSuper == null || deSuper.contains(p)) { log("no se quita " + p + ": puede ser de SuperCreate"); continue; }
+                if (!Files.exists(dir.resolve(p)) && !Files.exists(dir.resolve(p + ".disabled"))) continue;
+                if (quitar(dir, p)) quitados++; else sobran.add(p);
+            }
+        } else { // primera vez: jars ajenos
+            quitados += primeraVez(dir, quiero, deSuper, v);
+        }
+
+        long limite = System.nanoTime() + PLAZO_GLOBAL_MS * 1_000_000L;
+        int nuevos = bajarTodos(dir, pendientes, limite, v);
+
+        // Repaso: si se cambió algo, se vuelve a comparar todo con el pack y se corrige lo que quedó mal
+        List<Map<String, String>> mal = List.of();
+        if (!pendientes.isEmpty() || quitados > 0 || !sobran.isEmpty()) {
+            v.poner("Comprobando que todo quedó bien…", 100, false);
+            for (Iterator<String> it = sobran.iterator(); it.hasNext(); ) if (quitar(dir, it.next())) { it.remove(); quitados++; }
+            mal = comparar(dir, quiero, iniciales, apagados);
+            if (!mal.isEmpty() && nuevos > 0 && System.nanoTime() < limite) { // si no bajó ni uno no hay red: no hacer esperar de más
+                log("Repaso: " + mal.size() + " archivo(s) mal; se bajan otra vez");
+                nuevos += bajarTodos(dir, mal, limite, v);
+                mal = comparar(dir, quiero, iniciales, apagados);
+            }
+            log(mal.isEmpty() && sobran.isEmpty() ? "Repaso: todo bien" : "Repaso: siguen mal " + mal.stream().map(f -> f.get("path")).toList() + ", sin poder quitar " + sobran);
+        }
+
+        // Guardar qué instalamos (solo lo que de verdad quedó en disco)
+        try {
+            StringBuilder sb = new StringBuilder("{\"version\":\"" + esc(version) + "\",\"files\":[");
+            String sep = "";
+            for (String p : new TreeSet<>(quiero.keySet())) if (Files.exists(dir.resolve(p)) || Files.exists(dir.resolve(p + ".disabled"))) { sb.append(sep).append('"').append(esc(p)).append('"'); sep = ","; }
+            for (String p : sobran) { sb.append(sep).append('"').append(esc(p)).append('"'); sep = ","; } // recordarlos para quitarlos la próxima vez
+            Files.writeString(estado, sb.append("]}").toString());
+        } catch (Throwable e) { log("no pude guardar el estado: " + e); }
+
+        log("Pack " + version + ": " + nuevos + " nuevos, " + quitados + " quitados, " + mal.size() + " fallos");
+        if (nuevos + quitados > 0) v.mostrar("Listo: " + nuevos + " nuevos, " + quitados + " quitados", 1500);
+        if (aviso != null) v.mostrar(aviso, 3000);
+        if (!mal.isEmpty()) v.mostrar(mal.size() + " archivos no se pudieron bajar; se usará lo que ya tenías", 3000);
+    }
+
+    /** Lo que falta o no coincide con el pack (y de paso apaga o enciende los opcionales). */
+    static List<Map<String, String>> comparar(Path dir, Map<String, Map<String, String>> quiero, List<Map<String, String>> iniciales, Set<String> apagados) {
         List<Map<String, String>> pendientes = new ArrayList<>();
         for (Map<String, String> f : quiero.values()) {
             Path dst = dir.resolve(f.get("path"));
@@ -113,22 +163,20 @@ public final class Nucleo {
         }
 
         for (Map<String, String> f : iniciales) if (!Files.exists(dir.resolve(f.get("path")))) pendientes.add(f);
+        return pendientes;
+    }
 
-        Set<String> deSuper = registradosPorSuper(dir);
-        int quitados = 0;
-        if (viejos != null) { // quitar solo lo que nosotros instalamos y ya no está en el pack
-            for (String p : viejos) {
-                if (quiero.containsKey(p) || !RUTA.matcher(p).matches()) continue;
-                if (deSuper == null || deSuper.contains(p)) { log("no se quita " + p + ": puede ser de SuperCreate"); continue; }
-                try {
-                    if (Files.deleteIfExists(dir.resolve(p)) | Files.deleteIfExists(dir.resolve(p + ".disabled"))) { log("quitado " + p); quitados++; }
-                } catch (Throwable e) { log("no pude quitar " + p + ": " + e); }
-            }
-        } else { // primera vez: jars ajenos
-            quitados += primeraVez(dir, quiero, deSuper, v);
-        }
+    static boolean quitar(Path dir, String p) {
+        try {
+            Files.deleteIfExists(dir.resolve(p));
+            Files.deleteIfExists(dir.resolve(p + ".disabled"));
+            log("quitado " + p);
+            return true;
+        } catch (Throwable e) { log("no pude quitar " + p + ": " + e); return false; }
+    }
 
-        // Descargas: 4 en paralelo; un fallo no aborta los demás
+    /** Descargas: 4 en paralelo; un fallo no aborta los demás. Devuelve cuántas salieron bien. */
+    static int bajarTodos(Path dir, List<Map<String, String>> pendientes, long limite, Progreso v) throws Exception {
         int total = pendientes.size(), nuevos = 0;
         List<String> fallos = Collections.synchronizedList(new ArrayList<>());
         if (total > 0) {
@@ -151,7 +199,15 @@ public final class Nucleo {
                     activas.add(t);
                     Path dst = dir.resolve(path);
                     Files.createDirectories(dst.getParent());
-                    bajar(f.get("url"), dst, f.get("algo"), f.get("hash"), t);
+                    for (int intento = 1; ; intento++) { // los CDN fallan a ratos: un tropiezo no debe dejar al jugador sin un mod
+                        t.ultimo = System.nanoTime();
+                        try { bajar(f.get("url"), dst, f.get("algo"), f.get("hash"), t); break; }
+                        catch (IOException e) {
+                            if (intento == 3 || t.cancelada || (buenas.get() == 0 && fallos.size() >= 8)) throw e; // 8 fallos y nada bueno: no hay red, no insistir
+                            log("intento " + intento + " de " + path + ": " + e);
+                            Thread.sleep(1500L * intento);
+                        }
+                    }
                     log("bajado " + path);
                     buenas.incrementAndGet();
                 } catch (Throwable e) { // incluso Error: un hilo muerto dejaría la espera colgada
@@ -164,7 +220,6 @@ public final class Nucleo {
                     v.poner("Bajando " + h + " de " + total + "…", h * 100 / total, true);
                 }
             }));
-            long limite = System.nanoTime() + PLAZO_GLOBAL_MS * 1_000_000L;
             try {
                 for (Future<?> f : fs) f.get(Math.max(1, (limite - System.nanoTime()) / 1_000_000L), TimeUnit.MILLISECONDS);
             } catch (TimeoutException e) {
@@ -177,19 +232,7 @@ public final class Nucleo {
             }
             nuevos = buenas.get();
         }
-
-        // Guardar qué instalamos (solo lo que de verdad quedó en disco)
-        try {
-            StringBuilder sb = new StringBuilder("{\"version\":\"" + esc(version) + "\",\"files\":[");
-            String sep = "";
-            for (String p : new TreeSet<>(quiero.keySet())) if (Files.exists(dir.resolve(p)) || Files.exists(dir.resolve(p + ".disabled"))) { sb.append(sep).append('"').append(esc(p)).append('"'); sep = ","; }
-            Files.writeString(estado, sb.append("]}").toString());
-        } catch (Throwable e) { log("no pude guardar el estado: " + e); }
-
-        log("Pack " + version + ": " + nuevos + " nuevos, " + quitados + " quitados, " + fallos.size() + " fallos");
-        if (nuevos + quitados > 0) v.mostrar("Listo: " + nuevos + " nuevos, " + quitados + " quitados", 1500);
-        if (aviso != null) v.mostrar(aviso, 3000);
-        if (!fallos.isEmpty()) v.mostrar(fallos.size() + " archivos no se pudieron bajar; se usará lo que ya tenías", 3000);
+        return nuevos;
     }
 
     /** Archivos que registró el actualizador de SuperCreate en este mismo perfil (vacío si no está). null = su estado no se pudo leer. */

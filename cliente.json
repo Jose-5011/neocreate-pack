@@ -1,5 +1,5 @@
 {
- "version": "1.0.11",
+ "version": "1.0.12",
  "minecraft": "1.21.1",
  "neoforge": "21.1.269",
  "servidor": {
@@ -7,9 +7,9 @@
   "ip": "prime.zkingserver.vip"
  },
  "nucleo": {
-  "version": "1.0.0",
-  "url": "https://github.com/Jose-5011/neocreate-pack/releases/download/actualizador-v1.0.0/nucleo.jar",
-  "sha256": "2f074572393ceb4e4b8303c1e3083b692ea16fb3070d711245fa99803547c428"
+  "version": "1.0.1",
+  "url": "https://github.com/Jose-5011/neocreate-pack/releases/download/actualizador-v1.0.1/nucleo.jar",
+  "sha256": "8a9c0e4b153697962c1e4c6e92d3a1f6cc33656128e93fbce72c1f3859eed243"
  },
  "lanzadera": {
   "version": "1.0.0",
@@ -1212,9 +1212,9 @@
   },
   {
    "path": "mods/Tellus-neoforge-1.21.1-0.8.4.jar",
-   "url": "https://cdn.modrinth.com/data/tTcL5uOD/versions/RW0TPkvS/Tellus-neoforge-1.21.1-0.8.4.jar",
-   "algo": "sha512",
-   "hash": "1a8b4b06768318eb159dd828542ec904e2693088262b5a78f6510b79a2197ff56e8a78c0d3490446ba761c878839cd1fec97bc315f2e76f882908b6eec6c8098"
+   "url": "https://github.com/Jose-5011/neocreate-pack/releases/download/mods-v1.0.0/Tellus-neoforge-1.21.1-0.8.4-neocreate1.jar",
+   "algo": "sha256",
+   "hash": "8380e6dd57f1d89601c642938cb9e55fc493ece8b4e7d70e9bd0d4172f9821a2"
   },
   {
    "path": "mods/TerraBlender-neoforge-1.21.1-4.1.0.8.jar",
