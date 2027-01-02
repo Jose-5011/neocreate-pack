@@ -1,5 +1,5 @@
 {
- "version": "1.0.9",
+ "version": "1.0.10",
  "minecraft": "1.21.1",
  "neoforge": "21.1.269",
  "servidor": {
@@ -881,10 +881,10 @@
    "hash": "fc564e55e8cc2050261db9540afbdbab9ebf6559c1c5cae58ab4a3d4d1b7f1b0842459e5ea1bc780e03fed620a0a2af6bbe1eace037d6a1411ae853dc5e77dae"
   },
   {
-   "path": "mods/neocreate-aviso-1.1.1.jar",
-   "url": "https://github.com/Jose-5011/neocreate-pack/releases/download/mods-v1.0.0/neocreate-aviso-1.1.1.jar",
+   "path": "mods/neocreate-aviso-1.2.2.jar",
+   "url": "https://github.com/Jose-5011/neocreate-pack/releases/download/mods-v1.0.0/neocreate-aviso-1.2.2.jar",
    "algo": "sha256",
-   "hash": "980ab44400cd6c43f752fa4d0a1cc27cfdb9ac7229c8f7bceb6dd75a0af84c3e"
+   "hash": "fd07659f63efd76cc7c5675dd26245ed7d627071798213f3c1c4da8f3daa7237"
   },
   {
    "path": "mods/neocreate-motor-1.0.0.jar",
