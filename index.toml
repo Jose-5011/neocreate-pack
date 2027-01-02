@@ -441,6 +441,11 @@ hash = "8bc57beb0d3d0c34a2ac8c50d70490623dd350ce62d0ccde9a16a1b000a514b1"
 metafile = true
 
 [[files]]
+file = "mods/easy-farms.pw.toml"
+hash = "6d01ce4f79b19abdc28681c295d40e22559f1a73b794c11c36fc8cdc0d226b91"
+metafile = true
+
+[[files]]
 file = "mods/effortless-building-expanded.pw.toml"
 hash = "35dc72b3504e4fa5b2e9dc24cfabd6544fc113d60c6f1b136957cbfed04d830c"
 metafile = true
@@ -503,6 +508,11 @@ metafile = true
 [[files]]
 file = "mods/fazs-roleplay-clothes.pw.toml"
 hash = "08ebc65199bebf2747bd51ef56dd890d7e12e3e86188231d9f47c5e1e9fb2da2"
+metafile = true
+
+[[files]]
+file = "mods/female-gender.pw.toml"
+hash = "b68f5ff9d9e5d14691d47d2f2bdf50dda7e7131771b9c4271b28bd0364cf722c"
 metafile = true
 
 [[files]]
@@ -723,6 +733,11 @@ metafile = true
 [[files]]
 file = "mods/neocreate-aviso.pw.toml"
 hash = "c8372b4a767af46ba1b8818e844f30cd6d87c9e04450ac7dbae688244f0d0e78"
+metafile = true
+
+[[files]]
+file = "mods/neocreate-granjas.pw.toml"
+hash = "0151a63a779e1bb886ec3ffd5e563cc7f9bfb425e8780eb81fd9b68fd2927c9f"
 metafile = true
 
 [[files]]

@@ -1,5 +1,5 @@
 {
- "version": "1.0.10",
+ "version": "1.0.11",
  "minecraft": "1.21.1",
  "neoforge": "21.1.269",
  "servidor": {
@@ -545,6 +545,12 @@
    "hash": "35b17e95b2b65930116ccc83e0cc358ac1bfcf9e"
   },
   {
+   "path": "mods/EasyFarms-neoforge-1.21.1-5.0.0.jar",
+   "url": "https://cdn.modrinth.com/data/VOGa2FPz/versions/CkcuE3HF/EasyFarms-neoforge-1.21.1-5.0.0.jar",
+   "algo": "sha256",
+   "hash": "9310295fe74c9fd9b21fe7c24d8ba923d18610caed26b80bbb20a3fc3567a2de"
+  },
+  {
    "path": "mods/effortlessbuildingexpanded-neoforge-1.21.1-7.1.2.jar",
    "url": "https://mediafilez.forgecdn.net/files/10630/171/effortlessbuildingexpanded-neoforge-1.21.1-7.1.2.jar",
    "algo": "sha1",
@@ -621,6 +627,12 @@
    "url": "https://cdn.modrinth.com/data/zjMFbe7B/versions/urYgvUDy/FazRoleplayClothes-Neo1.21.1-1.6.1.jar",
    "algo": "sha512",
    "hash": "0b3bc3638e958b93a48fd9bcb76d45d6ba69f751ce5fad293d343ef00ce697f8f8aa13aa9922ca8ee0265aec84e74fa9b74fcd4a11423a947e5726ea1a546b4b"
+  },
+  {
+   "path": "mods/Female-Gender-Mod-neoforge-1.21-3.2.2.jar",
+   "url": "https://cdn.modrinth.com/data/bcOsQHnC/versions/kKffHCGl/Female-Gender-Mod-neoforge-1.21-3.2.2.jar",
+   "algo": "sha256",
+   "hash": "3e5660b4c6734261f267d9ad6650496438befd0d4c04a5677db4ad16a63d9825"
   },
   {
    "path": "mods/ferritecore-7.0.3-neoforge.jar",
@@ -885,6 +897,12 @@
    "url": "https://github.com/Jose-5011/neocreate-pack/releases/download/mods-v1.0.0/neocreate-aviso-1.2.2.jar",
    "algo": "sha256",
    "hash": "fd07659f63efd76cc7c5675dd26245ed7d627071798213f3c1c4da8f3daa7237"
+  },
+  {
+   "path": "mods/neocreate-granjas-1.0.0.jar",
+   "url": "https://github.com/Jose-5011/neocreate-pack/releases/download/mods-v1.0.0/neocreate-granjas-1.0.0.jar",
+   "algo": "sha256",
+   "hash": "6400ee3965d37b643960e890f379cfdf710efab1c099523fa7f9527174e0a9ac"
   },
   {
    "path": "mods/neocreate-motor-1.0.0.jar",

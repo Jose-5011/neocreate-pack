@@ -1,0 +1,8 @@
+name = "Granjas de NeoCreate"
+filename = "neocreate-granjas-1.0.0.jar"
+side = "both"
+
+[download]
+url = "https://github.com/Jose-5011/neocreate-pack/releases/download/mods-v1.0.0/neocreate-granjas-1.0.0.jar"
+hash-format = "sha256"
+hash = "6400ee3965d37b643960e890f379cfdf710efab1c099523fa7f9527174e0a9ac"

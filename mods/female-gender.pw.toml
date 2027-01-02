@@ -1,0 +1,8 @@
+name = "Female Gender Mod"
+filename = "Female-Gender-Mod-neoforge-1.21-3.2.2.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/bcOsQHnC/versions/kKffHCGl/Female-Gender-Mod-neoforge-1.21-3.2.2.jar"
+hash-format = "sha256"
+hash = "3e5660b4c6734261f267d9ad6650496438befd0d4c04a5677db4ad16a63d9825"

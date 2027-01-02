@@ -1,0 +1,8 @@
+name = "Easy Farms"
+filename = "EasyFarms-neoforge-1.21.1-5.0.0.jar"
+side = "both"
+
+[download]
+url = "https://cdn.modrinth.com/data/VOGa2FPz/versions/CkcuE3HF/EasyFarms-neoforge-1.21.1-5.0.0.jar"
+hash-format = "sha256"
+hash = "9310295fe74c9fd9b21fe7c24d8ba923d18610caed26b80bbb20a3fc3567a2de"
